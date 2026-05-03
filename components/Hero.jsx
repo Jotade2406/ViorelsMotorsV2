@@ -1,6 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import LogoBrand from './LogoBrand';
 
 const scroll = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
@@ -117,14 +118,21 @@ export default function Hero() {
         transition={{ duration: 0.9, ease: 'easeOut', delay: 0.3 }}
         className="relative z-10 max-w-7xl mx-auto px-8 md:px-12 w-full text-center"
       >
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: ready ? 1 : 0, y: ready ? 0 : -20 }}
+          transition={{ duration: 0.8, ease: 'easeOut' }}
+          className="mb-8"
+        >
+          <LogoBrand 
+            imgClassName="h-16 md:h-24 w-auto mx-auto" 
+          />
+        </motion.div>
+
         <p className="text-red-500 font-mono text-xs tracking-widest uppercase mb-5">Santa Cruz de la Sierra · Est. 2018</p>
 
-        <h1 className="font-black uppercase leading-[0.88] tracking-tight text-[clamp(60px,9vw,130px)] mb-5">
-          VIORELS
-          <br />
-          <span style={{ WebkitTextStroke: '2px rgba(255,255,255,0.15)', color: 'transparent' }}>
-            MOTORS
-          </span>
+        <h1 className="font-heading font-black tracking-tight leading-tight uppercase text-[clamp(50px,8vw,110px)] mb-5">
+          RENDIMIENTO SIN LÍMITES
         </h1>
 
         <div className="flex items-center justify-center gap-4 mb-8 flex-wrap">
@@ -141,7 +149,7 @@ export default function Hero() {
           ))}
         </div>
 
-        <p className="text-white/40 text-[15px] max-w-[520px] leading-relaxed mb-12 mx-auto">
+        <p className="text-gray-300 font-sans text-base max-w-[520px] leading-relaxed mb-12 mx-auto">
           Taller automotriz de confianza con más de 9 años de experiencia.
           Diagnóstico computarizado, mecánica profesional y atención personalizada
           para todas las marcas.

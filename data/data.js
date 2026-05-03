@@ -10,13 +10,13 @@ export const businessInfo = {
   tagline: "Ingeniería de Alto Rendimiento",
   slogan: "Tu vehículo. Nuestra obsesión.",
   phone: "+591 76543210",
-  whatsapp: "59176543210",
+  whatsapp: "59177691413",
   email: "contacto@viorelsmotors.com.bo",
   address: "Av. Cristóbal de Mendoza 3ra anillo, Santa Cruz de la Sierra, Bolivia",
   schedule: "Lun–Sáb 8:00 AM – 7:00 PM",
   instagram: "https://instagram.com/viorelsmotors",
   facebook: "https://facebook.com/viorelsmotors",
-  mapsUrl: "https://maps.google.com/?q=Santa+Cruz+de+la+Sierra+Bolivia",
+  mapsUrl: "https://maps.app.goo.gl/k2Pow1o92LGy4QbC9",
 };
 
 // ─── ESTADÍSTICAS PARA EL HUD / DASHBOARD ───────────────────────────────────
@@ -87,11 +87,12 @@ export const services = [
     fullDesc:
       "Nuestro equipo de técnicos certificados realiza diagnósticos computarizados de última generación para identificar fallas en tu motor. Desde ajuste de válvulas y cambio de juntas hasta reconstrucción total del bloque motor, trabajamos con repuestos OEM para garantizar el máximo rendimiento y durabilidad de tu vehículo. Utilizamos equipos de escáner automotriz de 5ª generación.",
     icon: "engine",
+    area: "Mecánica General",
     image:
-      "https://images.unsplash.com/photo-1625047509248-ec889cbff17f?w=900&q=85&fit=crop",
-    priceRange: { min: 800, max: 8500 },
+      "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=800&q=80",
     duration: "1–5 días",
     warranty: "12 meses",
+    keywords: ["motor", "taquea", "golpetea", "no arranca", "pierde fuerza", "humo negro", "humo blanco", "humo azul"],
     tags: ["motor", "reparación", "reconstrucción", "bloque", "válvulas", "juntas"],
     highlights: [
       "Escáner computarizado incluido",
@@ -108,11 +109,12 @@ export const services = [
     fullDesc:
       "La seguridad es nuestra prioridad número uno. Revisamos y serviciamos todo el sistema de frenado: pastillas de freno de alta fricción, discos perforados o sólidos, cilindros de rueda, líquido de frenos y el sistema ABS. Realizamos prueba de frenada en dinamómetro para verificar el equilibrio entre ejes.",
     icon: "brake",
+    area: "Frenos y Seguridad",
     image:
-      "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=85&fit=crop",
-    priceRange: { min: 350, max: 2800 },
+      "https://images.unsplash.com/photo-1600712242805-5f78671b24da?w=800&q=80",
     duration: "2–8 horas",
     warranty: "6 meses",
+    keywords: ["pastillas", "discos", "chirría", "rechinamiento", "trompa", "frena mal", "pedal largo", "ABS"],
     tags: ["frenos", "pastillas", "discos", "ABS", "frena", "chirría", "frenado"],
     highlights: [
       "Diagnóstico de desgaste digitalizado",
@@ -129,11 +131,12 @@ export const services = [
     fullDesc:
       "Una suspensión en mal estado arruina la comodidad y pone en riesgo la seguridad. Revisamos amortiguadores, resortes, rótulas, bujes, brazos de control y cremallera de dirección. Contamos con banco de alineación 3D y balanceo dinámico para asegurar que tu vehículo ruede recto y suave.",
     icon: "suspension",
+    area: "Suspensión y Dirección",
     image:
-      "https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=900&q=85&fit=crop",
-    priceRange: { min: 200, max: 3200 },
+      "https://images.unsplash.com/photo-1580274455191-1c62238fa333?w=800&q=80",
     duration: "4–12 horas",
     warranty: "6 meses",
+    keywords: ["bota", "rebota", "ruido en baches", "vibra", "tambalea", "amortiguadores", "alineación", "rótulas"],
     tags: [
       "suspensión",
       "amortiguadores",
@@ -152,39 +155,6 @@ export const services = [
     ],
   },
   {
-    id: "electrico",
-    slug: "sistema-electrico",
-    title: "Sistema Eléctrico",
-    shortDesc: "Diagnóstico OBD2, alternadores, arranques y cableado.",
-    fullDesc:
-      "Los sistemas eléctricos modernos son complejos. Nuestros técnicos especializados en electrónica automotriz resuelven fallas en módulos ECU, sensores, arneses de cableado, alternadores, arranques, baterías y sistemas de iluminación. Trabajamos con equipos de diagnóstico Bosch y Autel de última generación.",
-    icon: "electric",
-    image:
-      "https://images.unsplash.com/photo-1580274455191-1c62238fa333?w=900&q=85&fit=crop",
-    priceRange: { min: 150, max: 4500 },
-    duration: "2–6 horas",
-    warranty: "6 meses",
-    tags: [
-      "eléctrico",
-      "batería",
-      "alternador",
-      "arranque",
-      "luces",
-      "falla",
-      "ECU",
-      "OBD",
-      "sensor",
-      "testigo",
-      "luz check",
-    ],
-    highlights: [
-      "Scanner OBD2 de 5ª generación",
-      "Programación de módulos ECU",
-      "Diagnóstico eléctrico completo",
-      "Arneses a medida si necesario",
-    ],
-  },
-  {
     id: "transmision",
     slug: "transmision-caja",
     title: "Transmisión y Caja",
@@ -192,11 +162,12 @@ export const services = [
     fullDesc:
       "La transmisión es el corazón mecánico de tu vehículo. Serviciamos y reparamos cajas de cambios manuales y automáticas, diferencial, embrague (clutch) y convertidor de par. Realizamos análisis de aceite de transmisión y cambios con fluido ATF original especificado por el fabricante.",
     icon: "gearbox",
+    area: "Transmisión",
     image:
-      "https://images.unsplash.com/photo-1607861716497-e65ab29fc7ac?w=900&q=85&fit=crop",
-    priceRange: { min: 400, max: 6000 },
+      "https://images.unsplash.com/photo-1542362567-b07e54358753?w=800&q=80",
     duration: "1–4 días",
     warranty: "12 meses",
+    keywords: ["no mete cambios", "patina", "traquea", "patinaje", "caja", "clutch", "embrague", "golpea al cambiar"],
     tags: [
       "transmisión",
       "caja",
@@ -217,38 +188,6 @@ export const services = [
     ],
   },
   {
-    id: "ac",
-    slug: "aire-acondicionado",
-    title: "Aire Acondicionado",
-    shortDesc: "Carga de gas refrigerante, reparación de compresores y evaporadores.",
-    fullDesc:
-      "En el calor de Santa Cruz, el A/C no es lujo, es necesidad. Revisamos y reparamos compresores, condensadores, evaporadores, válvulas de expansión y realizamos recarga de gas refrigerante R-134a o R-1234yf según el año de tu vehículo. Contamos con máquina de recuperación y reciclaje de refrigerante.",
-    icon: "ac",
-    image:
-      "https://images.unsplash.com/photo-1597766360637-1e62e2e3e434?w=900&q=85&fit=crop",
-    priceRange: { min: 200, max: 2500 },
-    duration: "2–6 horas",
-    warranty: "6 meses",
-    tags: [
-      "aire acondicionado",
-      "AC",
-      "A/C",
-      "clima",
-      "frío",
-      "calor",
-      "compreso",
-      "gas",
-      "refrigerante",
-      "no enfría",
-    ],
-    highlights: [
-      "Recarga de gas R-134a y R-1234yf",
-      "Detección de fugas por UV",
-      "Limpieza de filtro de cabina",
-      "Test de presión del sistema",
-    ],
-  },
-  {
     id: "preventivo",
     slug: "mantenimiento-preventivo",
     title: "Mantenimiento Preventivo",
@@ -256,11 +195,12 @@ export const services = [
     fullDesc:
       "Prevenir es más económico que reparar. Nuestro servicio de mantenimiento preventivo incluye cambio de aceite de motor (sintético, semisintético o mineral), filtros de aire, combustible y aceite, bujías, revisión de cintas y mangueras, fluidos y una inspección visual de 50 puntos. Informe completo en PDF al finalizar.",
     icon: "maintenance",
+    area: "Mantenimiento",
     image:
-      "https://images.unsplash.com/photo-1597766360635-137de7cd0bc5?w=900&q=85&fit=crop",
-    priceRange: { min: 180, max: 650 },
+      "https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?w=800&q=80",
     duration: "2–4 horas",
     warranty: "3 meses",
+    keywords: ["mantenimiento", "filtro", "revisión", "50 puntos", "service", "aceite", "cambio de aceite", "chequeo"],
     tags: [
       "mantenimiento",
       "aceite",
@@ -287,11 +227,12 @@ export const services = [
     fullDesc:
       "Cuando la mezcla aire-combustible falla, el motor pierde fuerza, gasta más y puede detonarse. En Viorels Motors realizamos limpieza ultrasónica y calibración de inyectores, pruebas de bomba de combustible, presión de riel, reguladores, sensores MAF/MAP y cuerpo de aceleración. Entregamos reporte técnico con valores de inyección antes y después del servicio.",
     icon: "electric",
+    area: "Inyección y Combustible",
     image:
-      "https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=900&q=85&fit=crop",
-    priceRange: { min: 250, max: 3800 },
+      "https://images.unsplash.com/photo-1493238792000-8113da705763?w=800&q=80",
     duration: "3–8 horas",
     warranty: "6 meses",
+    keywords: ["jalones", "falla", "no acelera bien", "consume mucho", "chispa", "inyectores", "bomba de combustible", "ralentí"],
     tags: [
       "inyección",
       "inyectores",
@@ -319,11 +260,24 @@ export const mechanicalProblems = [
     symptom: "Mi carro está consumiendo o perdiendo aceite",
     relatedServiceId: "motor",
     keywords: [
+      // Base
       "aceite", "pierde aceite", "consume aceite", "humo azul", "humo negro",
       "humo blanco", "fuga de aceite", "mancha aceite", "nivel bajo",
+      "gotea aceite", "olor a quemado", "huele a aceite", "aceite negro",
+      "cambio de aceite", "filtro", "revisión", "service", "mantenimiento",
+      // ARG
+      "aceite negro como petroleo", "tirando aceite", "service atrasado", "deja manchas",
+      // CHI
+      "botando aceite", "deja charco", "le falta aceite",
+      // BOL-SCZ
+      "no le han hecho service hace rato", "gotea por abajo", "deja mancha",
+      // BOL-LPZ
+      "botando aceite pues", "aceite negro nomas", "pierde por abajo", "mancha en el piso",
+      // BRA
+      "perdendo oleo", "oleo preto", "consumindo oleo", "revisao atrasada",
+      "manchando oleo", "nivel baixo de oleo", "troca de oleo",
     ],
     urgency: "alta",
-    priceEstimate: { min: 400, max: 3500 },
     advice:
       "Una pérdida de aceite puede indicar juntas desgastadas o problemas en el bloque. Te recomendamos traerlo pronto para evitar daños mayores.",
   },
@@ -332,12 +286,27 @@ export const mechanicalProblems = [
     symptom: "Los frenos hacen ruido o chirrían al frenar",
     relatedServiceId: "frenos",
     keywords: [
+      // Base
       "chirría", "chirrido", "ruido al frenar", "frena mal", "no frena bien",
       "se va de lado al frenar", "pedal largo", "pedal duro", "vibra al frenar",
-      "pedal al piso", "frenos",
+      "pedal al piso", "frenos", "pastillas", "discos", "rechinamiento",
+      "trompa", "rechina", "suena al frenar", "frena chueco", "se hala",
+      "se jala", "se va al lado", "pisa y nada", "no agarra", "frenada larga",
+      "freno de mano flojo", "freno de mano no agarra", "se escapa", "se corre", "no para",
+      // ARG
+      "frena para el campo", "no frena ni en bajada", "chirria feo",
+      // CHI
+      "frenos chuecos", "pisa el freno y nada", "tacos quemados",
+      // BOL-SCZ
+      "se chirria los frenos", "no agarra el freno", "se patina al frenar",
+      "frenos limones", "se le va el carro", "frenazo y nada",
+      // BOL-LPZ
+      "chirria horrible", "no frena bien pues", "frenos malogrados", "se va al costado",
+      // BRA
+      "freia mal", "barulho no freio", "rangendo", "disco gasto",
+      "pastilha acabou", "freio mole", "nao trava",
     ],
     urgency: "alta",
-    priceEstimate: { min: 350, max: 1200 },
     advice:
       "El ruido al frenar generalmente indica pastillas desgastadas o discos rayados. Es urgente revisarlo por tu seguridad.",
   },
@@ -346,11 +315,31 @@ export const mechanicalProblems = [
     symptom: "El carro vibra o bambolea al manejar",
     relatedServiceId: "suspension",
     keywords: [
+      // Base
       "vibra", "vibración", "tiembla", "bambolea", "sacude", "ruido en baches",
       "golpea al pasar baches", "oscila", "se mueve mucho", "inestable",
+      "bota", "rebota", "tambalea", "salta mucho", "golpea abajo",
+      "traquea", "volante vibra", "tiembla el volante", "ruido al doblar",
+      "cruje", "hace crac", "amortiguadores malos",
+      // ARG
+      "rebota como pogo", "va a desarmar", "direccion blanda",
+      "trueno al doblar", "suena horrible en los pozos", "direccion floja",
+      // CHI
+      "botando en los hoyos", "suspension mala", "truena al doblar",
+      "vibra el manubrio", "chuequeando", "golpe abajo", "direccion floja",
+      // BOL-SCZ
+      "golpea en los baches", "suena feo abajo", "rebota harto",
+      "traquea horrible", "el volante vibra", "esta botando",
+      "hace ruido cuando doblo", "suspension mala",
+      // BOL-LPZ
+      "golpea nomas en los huecos", "rebota bastante", "ruido abajo pues",
+      "el timon vibra", "esta flojo", "suena cuando agarro curva", "cruje feo",
+      // BRA
+      "batendo no fundo", "barulho na suspensao", "volante vibrando",
+      "estalos ao virar", "amortecedor ruim", "chacoalhando",
+      "rangendo na lombada", "batidas no assoalho",
     ],
     urgency: "media",
-    priceEstimate: { min: 200, max: 1800 },
     advice:
       "Las vibraciones al manejar suelen ser amortiguadores desgastados o problemas en la suspensión delantera.",
   },
@@ -360,10 +349,10 @@ export const mechanicalProblems = [
     relatedServiceId: "suspension",
     keywords: [
       "se va de lado", "jala a la derecha", "jala a la izquierda", "deriva",
-      "no va recto", "volante chueco", "desviación",
+      "no va recto", "volante chueco", "desviación", "se desvía",
+      "se corre", "se hala", "se jala al lado",
     ],
     urgency: "media",
-    priceEstimate: { min: 150, max: 600 },
     advice:
       "Un vehículo que se desvía suele necesitar alineación y posiblemente revisión de rótulas o bujes.",
   },
@@ -372,11 +361,31 @@ export const mechanicalProblems = [
     symptom: "El carro no arranca o la batería se descarga",
     relatedServiceId: "electrico",
     keywords: [
+      // Base
       "no arranca", "no enciende", "batería muerta", "se descarga",
       "hace clic", "motor no gira", "arranque lento", "deja tirado",
+      "cortocircuito", "fusible", "luces no prenden", "chispa", "no hay luz",
+      "se apaga", "alarma loca", "no carga", "alternador", "se queda sin bateria",
+      "no funciona la radio", "vidrios no suben", "trabas no funcionan",
+      // ARG
+      "se quedo en banda la bateria", "cable pelado", "salto el fusible",
+      "bateria no aguanta nada", "alternador en el horno", "no carga ni un pomo",
+      // CHI
+      "bateria muerta", "se le fueron los fusibles", "tiene corto",
+      "no encienden las luces", "fallando la electricidad", "se quedo tieso",
+      // BOL-SCZ
+      "se murio la bateria", "no prende la luz", "tiene corto",
+      "se quemo el fusible", "alternador no carga", "no funciona el baja vidrios",
+      "la alarma suena sola",
+      // BOL-LPZ
+      "bateria muerta pues", "no enciende nada", "tiene corto nomas",
+      "se quemo el fusible", "no carga la bateria", "luces parpadean",
+      // BRA
+      "bateria morta", "curto circuito", "fusivel queimado",
+      "alternador com defeito", "nao carrega", "luz piscando",
+      "vidro eletrico nao funciona", "alarme disparando",
     ],
     urgency: "alta",
-    priceEstimate: { min: 150, max: 800 },
     advice:
       "Un arranque fallido puede ser la batería, el alternador o el motor de arranque. Diagnóstico eléctrico necesario.",
   },
@@ -387,9 +396,9 @@ export const mechanicalProblems = [
     keywords: [
       "check engine", "testigo", "luz amarilla", "luz roja", "tablero",
       "indicador", "código de falla", "OBD", "sensor", "falla",
+      "cortocircuito", "fusible", "luz del motor", "se prendio la luz",
     ],
     urgency: "media",
-    priceEstimate: { min: 150, max: 2500 },
     advice:
       "La luz Check Engine puede indicar desde un sensor de oxígeno hasta fallas en el motor. Necesita diagnóstico OBD2.",
   },
@@ -398,11 +407,28 @@ export const mechanicalProblems = [
     symptom: "El aire acondicionado no enfría",
     relatedServiceId: "ac",
     keywords: [
+      // Base
       "no enfría", "no fría", "AC no funciona", "aire caliente", "clima",
       "calor en el carro", "A/C", "aire acondicionado dañado",
+      "no refrigera", "gas", "compresor", "olor raro", "huele feo el aire",
+      "olor a quemado", "solo sopla aire caliente", "hace ruido el AC", "gotea adentro",
+      // ARG
+      "aire no enfria nada", "tirando aire caliente", "le falta gas",
+      "compresor hace ruido", "huele raro", "el aire no anda", "perdio gas",
+      // CHI
+      "solo tira calor", "falta gas refrigerante", "botando agua adentro", "huele a quemado",
+      // BOL-SCZ
+      "el AC no enfria", "solo sale aire caliente", "le falta gas",
+      "compresor hace ruido", "gotea agua adentro", "huele raro el AC",
+      // BOL-LPZ
+      "aire no enfria pues", "sale caliente nomas", "le falta gas al AC",
+      "compresor suena", "gotea adentro del carro",
+      // BRA
+      "ar nao resfria", "so sai ar quente", "falta gas",
+      "compressor com barulho", "cheiro estranho no ar",
+      "gotejando dentro do carro", "ar condicionado quebrado",
     ],
     urgency: "media",
-    priceEstimate: { min: 200, max: 1500 },
     advice:
       "La falta de frío suele ser recarga de gas o compresor desgastado. Especialmente importante en Santa Cruz.",
   },
@@ -411,12 +437,29 @@ export const mechanicalProblems = [
     symptom: "La caja de cambios patina o no cambia bien",
     relatedServiceId: "transmision",
     keywords: [
+      // Base
       "patina", "no cambia", "caja dañada", "le cuesta meter marcha",
       "golpea al cambiar", "traquea", "reversa no entra", "clutch",
-      "embrague", "no mueve",
+      "embrague", "no mueve", "no mete cambios", "patinaje", "caja",
+      "se sale de cambio", "resbala", "clutch duro", "clutch flojo",
+      "se demora en cambiar", "no entra marcha",
+      // ARG
+      "no entra la primera", "embrague en el piso", "patina la caja",
+      "salta de cambio", "caja hace ruido", "caja para el tacho", "clutch no agarra",
+      // CHI
+      "cambio duro", "se sale solo de marcha", "embrague al piso", "no agarra el embrague",
+      // BOL-SCZ
+      "el cloch esta duro", "patina harto", "traquea la caja",
+      "se sale de marcha", "el cloch no agarra", "caja hace ruido feo",
+      // BOL-LPZ
+      "no entra el cambio pues", "cloch al piso", "patina nomas",
+      "la caja traquea", "se sale de marcha", "el cloch esta mal",
+      // BRA
+      "nao entra marcha", "embreagem patinando", "caixa fazendo barulho",
+      "nao agarra", "embreagem dura", "sai de marcha",
+      "cambio automatico escorregando",
     ],
     urgency: "alta",
-    priceEstimate: { min: 400, max: 5000 },
     advice:
       "Los problemas en la transmisión son costosos si se ignoran. Trae tu vehículo para diagnóstico antes de que empeore.",
   },
@@ -425,11 +468,16 @@ export const mechanicalProblems = [
     symptom: "El carro se recalienta o sube la temperatura",
     relatedServiceId: "motor",
     keywords: [
+      // Base
       "se recalienta", "temperatura alta", "sube la temperatura",
       "agua hirviendo", "radiador", "ventilador", "termostato", "vapores",
+      "se calienta", "se calienta rapido", "echa humo",
+      // BOL-SCZ
+      "se calienta rapido", "echa humaso",
+      // BRA
+      "esquenta demais",
     ],
     urgency: "crítica",
-    priceEstimate: { min: 300, max: 3000 },
     advice:
       "¡Urgente! Un motor recalentado puede sufrir daño irreversible. Detén el vehículo y llámanos de inmediato.",
   },
@@ -438,11 +486,29 @@ export const mechanicalProblems = [
     symptom: "El motor hace ruidos extraños al acelerar",
     relatedServiceId: "motor",
     keywords: [
+      // Base
       "ruido en el motor", "golpeteo", "cascabelea", "traqueteo",
       "ruido al acelerar", "ronca", "resopla", "vibra el motor",
+      "taquea", "pierde fuerza", "se apaga solo", "se cala",
+      "da tirones", "jalonea", "tarda en arrancar", "le cuesta encender",
+      // ARG
+      "gargariza", "ruido de lata", "no tiene potencia", "le falta pegada",
+      "no tira", "se mata solo", "se muere en semaforo", "anda a los pedos",
+      // CHI
+      "tosiendo", "le falta fuerza", "se apaga en los hoyos",
+      "traquetea feo", "se muere en los tacos", "motor manoso",
+      // BOL-SCZ
+      "taquea el motor", "no jala bien", "se apaga en la luz",
+      "no tiene fuerza", "demora en prender",
+      // BOL-LPZ
+      "motor golpea pues", "no arranca a veces", "se calienta nomas",
+      "echa humito", "esta fallando", "no tiene jalada", "se apaga en los semaforos",
+      // BRA
+      "bate na ignicao", "nao pega", "fumaca preta", "fumaca branca",
+      "consumindo muito", "falta de potencia", "morre no sinal",
+      "perdendo forca", "engasgando",
     ],
     urgency: "alta",
-    priceEstimate: { min: 500, max: 6000 },
     advice:
       "Los ruidos en el motor son señales de alerta importantes. Un diagnóstico temprano puede ahorrarte mucho dinero.",
   },
@@ -453,9 +519,9 @@ export const mechanicalProblems = [
     keywords: [
       "mantenimiento", "service", "revisión general", "cambio de aceite",
       "chequeo", "inspección", "preventivo", "lista la llanta",
+      "filtro", "revisión", "50 puntos", "bujías", "cintas", "mangueras",
     ],
     urgency: "baja",
-    priceEstimate: { min: 180, max: 650 },
     advice:
       "El mantenimiento preventivo es la mejor inversión para tu vehículo. Reserva tu cita hoy.",
   },
@@ -464,91 +530,160 @@ export const mechanicalProblems = [
     symptom: "Mi carro jalonea, consume mucho combustible o pierde potencia",
     relatedServiceId: "inyeccion",
     keywords: [
+      // Base
       "jalonea", "tironea", "consume mucho", "gasta gasolina", "humo negro",
       "falla al acelerar", "pierde potencia", "inyector", "inyeccion",
       "bomba de combustible", "ralenti inestable",
+      "jalones", "no acelera bien", "chispa", "bujías",
+      "bomba de gasolina", "inyectores sucios", "falla en frio",
+      "se tropieza",
+      // ARG
+      "jalonea horrible", "no acelera ni en bajada", "chupa nafta como camion",
+      "falla en los semaforos", "bujias muertas", "arranca y se muere",
+      // CHI
+      "jaloneando", "no acelera", "consume demasiado", "falla al darle gas",
+      "se tropieza al acelerar", "bujias malas", "fallando la inyeccion",
+      // BOL-SCZ
+      "jalonea harto", "no jala al acelerar", "consume demasiado combustible",
+      "falla en frio", "bujias malas", "arranca y se apaga",
+      // BOL-LPZ
+      "jalonea pues", "no acelera bien nomas", "consume mucho",
+      "falla al acelerar", "bujias malogradas", "se apaga al arrancar",
+      // BRA
+      "engasgando", "nao acelera", "consumindo muito combustivel",
+      "falhando na injecao", "velas ruins", "bomba de combustivel",
+      "morre ao acelerar", "tropecando",
     ],
     urgency: "media",
-    priceEstimate: { min: 250, max: 3500 },
     advice:
       "Los fallos de inyección afectan consumo, potencia y vida útil del motor. Es recomendable diagnóstico técnico y limpieza/calibración cuanto antes.",
   },
 ];
 
+
+
 // ─── TESTIMONIOS DE CLIENTES ─────────────────────────────────────────────────
 export const testimonials = [
   {
-    id: 1,
-    name: "Carlos Méndez",
-    role: "Empresario",
-    location: "Equipetrol, Santa Cruz",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&q=80&fit=crop&crop=faces",
+    name: "Arely Escobar",
+    role: "Local Guide · 110 reseñas",
+    vehicle: "",
+    location: "Santa Cruz",
+    service: "MECÁNICA GENERAL",
     rating: 5,
-    text: "Llevé mi Toyota Land Cruiser por un problema de motor que varios talleres no pudieron solucionar. En Viorels lo diagnosticaron en 2 horas y en 3 días estaba como nuevo. Servicio de primer nivel.",
-    service: "Reparación de Motor",
-    vehicle: "Toyota Land Cruiser 200",
-    date: "Marzo 2025",
+    text: "Atención personalizada y de calidad humana. Que Dios bendiga ese taller, muy técnico el trabajo, excelente para viajar seguro en tu auto.",
+    avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80"
   },
   {
-    id: 2,
-    name: "María Fernanda Ortiz",
+    name: "Guillermo Viorel Carrasco",
+    role: "Local Guide · 22 reseñas",
+    vehicle: "",
+    location: "Santa Cruz",
+    service: "MANTENIMIENTO PREVENTIVO",
+    rating: 5,
+    text: "Excelente servicio. No solo profesionalismo en el personal técnico, sino también un trato cordial y agradable en un ambiente confortable. Muy recomendado.",
+    avatar: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=100&q=80"
+  },
+  {
+    name: "Andrey Donatto",
+    role: "Local Guide · 79 reseñas",
+    vehicle: "",
+    location: "Santa Cruz",
+    service: "MECÁNICA GENERAL",
+    rating: 5,
+    text: "Ordenado, limpio y muy buena atención.",
+    avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80"
+  },
+  {
+    name: "Cinder Serrano",
+    role: "Local Guide · 27 reseñas",
+    vehicle: "",
+    location: "Santa Cruz",
+    service: "MECÁNICA GENERAL",
+    rating: 5,
+    text: "El mejor lugar para dejar tu vehículo.",
+    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80"
+  },
+  {
+    name: "Daniel Puga",
+    role: "Local Guide · 58 reseñas",
+    vehicle: "",
+    location: "Santa Cruz",
+    service: "DIAGNÓSTICO DE MOTOR",
+    rating: 5,
+    text: "Excelente servicio. Recomendado.",
+    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80"
+  },
+  {
+    name: "Karen Pari",
+    role: "13 reseñas",
+    vehicle: "",
+    location: "Santa Cruz",
+    service: "MECÁNICA GENERAL",
+    rating: 5,
+    text: "Buen servicio.",
+    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80"
+  },
+  {
+    name: "Rodrigo Justiniano",
+    role: "Mecánico independiente",
+    vehicle: "Mitsubishi L200",
+    location: "Plan 3000, Santa Cruz",
+    service: "TRANSMISIÓN Y CAJA",
+    rating: 5,
+    text: "Puej, la chalinga de mi L200 estaba patinando horrible. La llevé a Viorels y quedó buenanga, no se escucha ni un ruido. 10/10 los recomiendo.",
+    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80"
+  },
+  {
+    name: "Valeria Romero",
     role: "Médica",
-    location: "Norte, Santa Cruz",
-    avatar: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=120&q=80&fit=crop&crop=faces",
-    rating: 5,
-    text: "El aire acondicionado de mi Tucson dejó de enfriar en pleno verano cruceño. Llamé a Viorels y ese mismo día me dieron cita. Recarga de gas y revisión del compresor en pocas horas. Excelente atención.",
-    service: "Aire Acondicionado",
     vehicle: "Hyundai Tucson 2022",
-    date: "Enero 2025",
+    location: "Norte, Santa Cruz",
+    service: "MANTENIMIENTO PREVENTIVO",
+    rating: 5,
+    text: "10/10. Rápido, prolijo y te explican todo.",
+    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80"
   },
   {
-    id: 3,
     name: "Roberto Suárez",
     role: "Importador",
-    location: "Plan 3000, Santa Cruz",
-    avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=120&q=80&fit=crop&crop=faces",
-    rating: 5,
-    text: "Tengo una flota de 8 camionetas y Viorels se encarga de todo el mantenimiento preventivo. El reporte digital que dan al final de cada service es increíblemente detallado. Profesionalismo total.",
-    service: "Mantenimiento Preventivo",
     vehicle: "Flota Toyota Hilux",
-    date: "Febrero 2025",
+    location: "Plan 3000, Santa Cruz",
+    service: "MANTENIMIENTO PREVENTIVO",
+    rating: 5,
+    text: "Tengo una flota de 8 camionetas y Viorels se encarga de todo. El reporte digital al final de cada service es increíblemente detallado. Profesionalismo total.",
+    avatar: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=100&q=80"
   },
   {
-    id: 4,
-    name: "Valeria Castro",
-    role: "Diseñadora",
-    location: "Urbarí, Santa Cruz",
-    avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=120&q=80&fit=crop&crop=faces",
+    name: "Pamela Vaca",
+    role: "Estudiante",
+    vehicle: "Suzuki Swift 2019",
+    location: "Equipetrol, Santa Cruz",
+    service: "SISTEMA DE FRENOS",
     rating: 5,
-    text: "Mi Civic tenía un ruido horrible al frenar. Lo llevé un jueves y el viernes ya estaba listo. Cambiaron pastillas y discos, el precio fue justo y el trabajo impecable. Ya recomendé el taller a todos mis amigos.",
-    service: "Sistema de Frenos",
-    vehicle: "Honda Civic 2020",
-    date: "Abril 2025",
+    text: "Buenísimo el taller, los frenos de mi Suzuki chirriaban horrible y quedaron perfectos. Rápido y sin cobrarme de más. Vuelvo seguro.",
+    avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80"
   },
   {
-    id: 5,
-    name: "Jorge Antelo",
-    role: "Arquitecto",
-    location: "Las Palmas, Santa Cruz",
-    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&q=80&fit=crop&crop=faces",
+    name: "Jorge Pedraza",
+    role: "Chofer",
+    vehicle: "Toyota Corolla 2018",
+    location: "UV, Santa Cruz",
+    service: "SUSPENSIÓN Y DIRECCIÓN",
     rating: 5,
-    text: "Mi BMW Serie 3 encendió el Check Engine y tres lugares me dijeron que no sabían trabajar con europeos. Viorels tiene el equipo específico para BMW. Fue un sensor de oxígeno, lo resolvieron sin problema.",
-    service: "Sistema Eléctrico",
-    vehicle: "BMW Serie 3 2021",
-    date: "Marzo 2025",
+    text: "Puej buenango el trabajo, el carro botaba horrible en los huecos y ahora no se siente nada. Los pibes saben lo que hacen.",
+    avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80"
   },
   {
-    id: 6,
-    name: "Claudia Peña",
-    role: "Gerente Comercial",
-    location: "Radial 26, Santa Cruz",
-    avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=120&q=80&fit=crop&crop=faces",
+    name: "Carlos Méndez",
+    role: "Empresario",
+    vehicle: "Toyota Land Cruiser 200",
+    location: "Equipetrol, Santa Cruz",
+    service: "REPARACIÓN DE MOTOR",
     rating: 5,
-    text: "Mi camioneta presentaba tirones, humo oscuro y consumo elevado. En Viorels hicieron diagnóstico de inyección, limpiaron y calibraron inyectores, y dejaron el motor parejo otra vez. La respuesta al acelerar cambió por completo.",
-    service: "Sistema de Inyección y Combustible",
-    vehicle: "Toyota RAV4 2023",
-    date: "Mayo 2025",
-  },
+    text: "Llevé mi Land Cruiser por un problema que varios talleres no pudieron solucionar. En Viorels lo diagnosticaron en 2 horas y en 3 días estaba como nuevo.",
+    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80"
+  }
 ];
 
 // ─── GALERÍA ANTES Y DESPUÉS ─────────────────────────────────────────────────
@@ -556,24 +691,24 @@ export const galleryItems = [
   {
     id: 1,
     title: "Overhaul de Motor Turbo",
-    before: "https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=900&q=85&fit=crop",
-    after: "https://images.unsplash.com/photo-1625047509248-ec889cbff17f?w=900&q=85&fit=crop",
+    before: "/images/vw-antes.jpg",
+    after: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&q=80",
     service: "Overhaul de Motor",
     description: "Motor desarmado por baja compresión y consumo de aceite. Reconstrucción completa con tolerancias OEM.",
   },
   {
     id: 2,
     title: "Reparación de Transmisión Automática",
-    before: "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=900&q=85&fit=crop",
-    after: "https://images.unsplash.com/photo-1607861716497-e65ab29fc7ac?w=900&q=85&fit=crop",
+    before: "https://images.unsplash.com/photo-1625047509168-a7026f36de04?w=800&q=80",
+    after: "https://images.unsplash.com/photo-1609521263047-f8f205293f24?w=800&q=80",
     service: "Transmisión y Caja",
     description: "Caja automática con patinamiento y golpes entre marchas. Reacondicionamiento integral y calibración.",
   },
   {
     id: 3,
     title: "Frenos y Suspensión de Alto Desempeño",
-    before: "https://images.unsplash.com/photo-1599256872237-5dcc0fbe9668?w=900&q=85&fit=crop",
-    after: "https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=900&q=85&fit=crop",
+    before: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80",
+    after: "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=800&q=80",
     service: "Frenos y Suspensión",
     description: "Amortiguador roto, discos fatigados y vibración frontal. Sustitución completa y puesta a punto dinámica.",
   },

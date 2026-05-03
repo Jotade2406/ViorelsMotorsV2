@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { navLinks } from '@/data/data';
+import LogoBrand from './LogoBrand';
 
 const NAV_LINKS = navLinks;
 
@@ -36,15 +37,12 @@ export default function Nav() {
           ${scrolled ? 'h-16 bg-[#080808]/95 backdrop-blur-lg border-b border-white/5' : 'h-20 bg-transparent'}`}
       >
         {/* Logo */}
-        <button onClick={() => scroll('#hero')} className="flex items-center gap-3 group">
-          <div className="w-9 h-9 bg-gradient-to-br from-red-600 to-orange-500 flex items-center justify-center font-black text-base group-hover:scale-110 transition-transform" style={{ clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)' }}>
-            V
-          </div>
-          <div className="leading-none">
-            <span className="font-bold text-lg tracking-widest uppercase">
-              VIORELS <span className="text-red-500">MOTORS</span>
-            </span>
-          </div>
+        <button onClick={() => scroll('#hero')} className="flex items-center group">
+          <LogoBrand 
+            className="group-hover:scale-y-[0.98] group-hover:scale-x-[1.02] transition-transform duration-300" 
+            imgClassName="h-8 md:h-10 w-auto" 
+            containerClassName="flex items-center gap-2" 
+          />
         </button>
 
         {/* Desktop links */}
@@ -88,7 +86,7 @@ export default function Nav() {
             className="fixed inset-0 z-40 bg-[#050505]/98 backdrop-blur-xl flex flex-col items-center justify-center gap-8 md:hidden">
             {NAV_LINKS.map(({ href, label }) => (
               <button key={href} onClick={() => scroll(href)}
-                className="font-bold text-3xl tracking-widest uppercase text-white/60 hover:text-red-500 transition-colors">
+                className="font-heading tracking-tight font-bold text-3xl uppercase text-white/60 hover:text-red-500 transition-colors">
                 {label}
               </button>
             ))}

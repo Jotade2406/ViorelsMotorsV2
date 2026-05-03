@@ -13,7 +13,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Clock, Shield, Wrench } from 'lucide-react';
-import { cn, formatPriceRange } from '@/lib/utils';
+import { cn } from '@/lib/utils';
 import { services } from '@/data/data';
 import ServiceModal from '@/components/ServiceModal';
 
@@ -164,7 +164,7 @@ function ServiceCard({ service, onClick }) {
 
       {/* Body de la tarjeta */}
       <div className="p-5 space-y-4">
-        {/* Icono + título */}
+        {/* Icono + título + area badge */}
         <div className="flex items-start gap-3">
           <div className={cn(
             'flex-shrink-0 w-11 h-11 rounded-xl',
@@ -185,59 +185,56 @@ function ServiceCard({ service, onClick }) {
           </div>
           <div className="flex-1 min-w-0">
             <h3 className={cn(
-              'font-bold text-base leading-tight transition-colors duration-300',
+              'font-heading tracking-tight font-bold text-lg leading-tight transition-colors duration-300',
               hovered ? 'text-white' : 'text-white/90'
             )}>
               {service.title}
             </h3>
+            {service.area && (
+              <span className={cn(
+                'inline-block mt-1.5 px-2.5 py-0.5 rounded-full',
+                'text-[0.6rem] font-semibold uppercase tracking-wider',
+                'bg-red-600/10 text-red-400/70 border border-red-600/15'
+              )}>
+                {service.area}
+              </span>
+            )}
           </div>
         </div>
 
         {/* Descripción corta */}
-        <p className="text-white/55 text-sm leading-relaxed line-clamp-2">
+        <p className="text-gray-300 font-sans text-sm leading-relaxed line-clamp-2">
           {service.shortDesc}
         </p>
 
-        {/* Footer de tarjeta: precio + garantía + CTA */}
-        <div className="flex items-end justify-between pt-1">
-          <div className="space-y-0.5">
-            <p className="text-[0.6rem] font-semibold text-white/30 uppercase tracking-widest">
-              Desde
-            </p>
-            <p className={cn(
-              'text-sm font-bold transition-colors duration-300',
-              hovered
-                ? 'text-transparent bg-clip-text bg-gradient-to-r from-red-400 to-orange-400'
-                : 'text-white/80'
-            )}>
-              {formatPriceRange(service.priceRange)}
-            </p>
-          </div>
-
-          <div className="flex items-center gap-3">
-            {/* Garantía */}
-            <div className="flex items-center gap-1 text-white/30">
+        {/* Footer de tarjeta: garantía + cotización */}
+        <div className="space-y-3 pt-1">
+          <div className="flex items-center gap-3 text-white/30">
+            <div className="flex items-center gap-1">
               <Shield size={11} />
               <span className="text-[0.6rem] font-medium">{service.warranty}</span>
             </div>
-
-            {/* Flecha CTA */}
-            <div className={cn(
-              'w-8 h-8 rounded-full flex items-center justify-center',
-              'border transition-all duration-300',
-              hovered
-                ? 'bg-gradient-to-br from-red-600 to-orange-500 border-transparent shadow-[0_0_12px_rgba(220,38,38,0.5)]'
-                : 'border-white/10 bg-white/[0.04]'
-            )}>
-              <ArrowRight
-                size={13}
-                className={cn(
-                  'transition-all duration-300',
-                  hovered ? 'text-white translate-x-0.5' : 'text-white/40'
-                )}
-              />
-            </div>
           </div>
+
+          {/* Botón Realizar Cotización */}
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              document.getElementById('calendario')?.scrollIntoView({ behavior: 'smooth' });
+            }}
+            className={cn(
+              'w-full flex items-center justify-center gap-2',
+              'px-4 py-2.5 rounded-xl',
+              'text-xs font-bold uppercase tracking-wider',
+              'transition-all duration-300',
+              hovered
+                ? 'bg-gradient-to-r from-red-600 to-orange-500 text-white shadow-[0_0_20px_rgba(230,57,70,0.3)]'
+                : 'bg-white/[0.05] border border-white/10 text-white/50 hover:text-white'
+            )}
+          >
+            Realizar Cotización
+            <ArrowRight size={12} />
+          </button>
         </div>
       </div>
 
@@ -298,7 +295,7 @@ export default function Services() {
           </motion.p>
 
           <motion.h2
-            className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight"
+            className="text-4xl sm:text-5xl lg:text-6xl font-heading font-black tracking-tight text-white"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -311,7 +308,7 @@ export default function Services() {
           </motion.h2>
 
           <motion.p
-            className="max-w-xl mx-auto text-white/50 text-base sm:text-lg leading-relaxed"
+            className="max-w-xl mx-auto text-gray-300 font-sans text-base sm:text-lg leading-relaxed"
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -324,7 +321,7 @@ export default function Services() {
 
         {/* ── Grid de tarjetas ── */}
         <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -353,6 +350,10 @@ export default function Services() {
           </p>
           <a
             href="#simulador"
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById('simulador')?.scrollIntoView({ behavior: 'smooth' });
+            }}
             className={cn(
               'inline-flex items-center gap-2',
               'px-6 py-3 rounded-xl',

@@ -124,8 +124,8 @@ function ValueCard({ value, index, shouldAnimate }) {
         <Icon size={22} className="text-red-400/80 group-hover:text-red-400 transition-colors duration-300" />
       </div>
 
-      <h3 className="text-lg font-bold text-white mb-2">{value.title}</h3>
-      <p className="text-sm text-white/45 leading-relaxed">{value.description}</p>
+      <h3 className="text-lg font-heading tracking-tight font-bold text-white mb-2">{value.title}</h3>
+      <p className="text-sm font-sans text-gray-300 leading-relaxed">{value.description}</p>
     </motion.div>
   );
 }
@@ -192,7 +192,7 @@ function TestimonialCard({ testimonial, index }) {
         </div>
 
         {/* Texto */}
-        <p className="text-white/70 text-sm sm:text-base leading-relaxed italic">
+        <p className="text-gray-300 font-sans text-sm sm:text-base leading-relaxed italic">
           &ldquo;{testimonial.text}&rdquo;
         </p>
 
@@ -217,10 +217,10 @@ function TestimonialCard({ testimonial, index }) {
           </div>
 
           <div className="flex-1 min-w-0">
-            <p className="font-bold text-white text-sm leading-tight">
+            <p className="font-heading tracking-tight font-bold text-white text-sm leading-tight">
               {testimonial.name}
             </p>
-            <p className="text-white/40 text-xs mt-0.5">
+            <p className="text-gray-400 font-sans text-xs mt-0.5">
               {testimonial.role}
             </p>
             <div className="flex items-center gap-3 mt-1.5 flex-wrap">
@@ -255,7 +255,35 @@ function TestimonialCard({ testimonial, index }) {
 export default function AboutUs() {
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: '-100px' });
-  const displayedTestimonials = testimonials.slice(0, 3);
+  
+  const carouselRef = useRef(null);
+  const [mobileActiveIndex, setMobileActiveIndex] = useState(0);
+
+  const scrollPrev = () => {
+    if (carouselRef.current) {
+      const cardWidth = carouselRef.current.children[0].offsetWidth;
+      const gap = parseInt(window.getComputedStyle(carouselRef.current).gap) || 0;
+      carouselRef.current.scrollBy({ left: -(cardWidth + gap), behavior: 'smooth' });
+    }
+  };
+
+  const scrollNext = () => {
+    if (carouselRef.current) {
+      const cardWidth = carouselRef.current.children[0].offsetWidth;
+      const gap = parseInt(window.getComputedStyle(carouselRef.current).gap) || 0;
+      carouselRef.current.scrollBy({ left: (cardWidth + gap), behavior: 'smooth' });
+    }
+  };
+
+  const handleScroll = () => {
+    if (carouselRef.current) {
+      const scrollLeft = carouselRef.current.scrollLeft;
+      const cardWidth = carouselRef.current.children[0].offsetWidth;
+      const gap = parseInt(window.getComputedStyle(carouselRef.current).gap) || 0;
+      const newIndex = Math.round(scrollLeft / (cardWidth + gap));
+      setMobileActiveIndex(newIndex);
+    }
+  };
 
   // Double the brands list for seamless marquee loop
   const doubledBrands = [...supportedBrands, ...supportedBrands];
@@ -288,13 +316,13 @@ export default function AboutUs() {
           <p className="text-xs font-bold text-red-500 uppercase tracking-[0.3em]">
             Conócenos
           </p>
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight">
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-heading font-black tracking-tight text-white">
             {aboutUs.title.split(' ')[0]}{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-orange-400">
               {aboutUs.title.split(' ').slice(1).join(' ')}
             </span>
           </h2>
-          <p className="max-w-2xl mx-auto text-white/45 text-base sm:text-lg leading-relaxed">
+          <p className="max-w-2xl mx-auto text-gray-300 font-sans text-base sm:text-lg leading-relaxed">
             {aboutUs.subtitle}
           </p>
         </motion.div>
@@ -308,7 +336,7 @@ export default function AboutUs() {
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            <p className="text-white/60 text-base sm:text-lg leading-relaxed">
+            <p className="text-gray-300 font-sans text-base sm:text-lg leading-relaxed">
               {aboutUs.description}
             </p>
 
@@ -344,62 +372,64 @@ export default function AboutUs() {
           <p className="text-xs font-bold text-red-500 uppercase tracking-[0.3em]">
             Opiniones verificadas
           </p>
-          <h3 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
+          <h3 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-white">
             Lo que dicen{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-orange-400">
               nuestros clientes
             </span>
           </h3>
-          <p className="max-w-lg mx-auto text-white/40 text-base leading-relaxed">
+          <p className="max-w-lg mx-auto text-gray-300 font-sans text-base leading-relaxed">
             La confianza de nuestros clientes es nuestro mejor respaldo.
           </p>
         </motion.div>
 
-        {/* ── Testimonios Desktop ── */}
-        <div className="hidden md:grid md:grid-cols-3 gap-5 lg:gap-6">
-          {displayedTestimonials.map((testimonial, index) => (
-            <TestimonialCard
-              key={testimonial.id}
-              testimonial={testimonial}
-              index={index}
-            />
-          ))}
-        </div>
+        {/* ── Testimonios Carrusel (Desktop & Mobile) ── */}
+        <div className="relative group">
+          {/* Controls Desktop */}
+          <div className="hidden md:block">
+            <button onClick={scrollPrev} className="absolute -left-12 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/[0.03] hover:bg-white/10 rounded-full flex items-center justify-center border border-white/10 transition-colors z-20 text-white/50 hover:text-white" aria-label="Anterior">
+              &lt;
+            </button>
+            <button onClick={scrollNext} className="absolute -right-12 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/[0.03] hover:bg-white/10 rounded-full flex items-center justify-center border border-white/10 transition-colors z-20 text-white/50 hover:text-white" aria-label="Siguiente">
+              &gt;
+            </button>
+          </div>
 
-        {/* ── Testimonios Mobile (carrusel) ── */}
-        <div className="md:hidden relative">
-          <div className="absolute right-0 top-0 bottom-0 w-12 z-10 bg-gradient-to-l from-[#050505] to-transparent pointer-events-none" aria-hidden="true" />
           <div
-            className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 -mx-4 px-4"
+            ref={carouselRef}
+            onScroll={handleScroll}
+            className="flex gap-4 md:gap-5 lg:gap-6 overflow-x-auto snap-x snap-mandatory pb-4 -mx-4 px-4 md:mx-0 md:px-0"
             style={{
               scrollbarWidth: 'none',
               msOverflowStyle: 'none',
               WebkitOverflowScrolling: 'touch',
+              scrollBehavior: 'smooth'
             }}
           >
             <style jsx>{`div::-webkit-scrollbar { display: none; }`}</style>
-            {displayedTestimonials.map((testimonial, index) => (
+            {testimonials.map((testimonial, index) => (
               <div
-                key={testimonial.id}
-                className="flex-shrink-0 w-[85vw] max-w-[340px] snap-start"
+                key={index}
+                className="flex-shrink-0 w-[85vw] max-w-[340px] md:w-[calc(33.333%-0.84rem)] lg:w-[calc(33.333%-1rem)] snap-center md:snap-start"
               >
                 <TestimonialCard testimonial={testimonial} index={index} />
               </div>
             ))}
           </div>
-          <div className="flex items-center justify-center gap-1.5 mt-4">
-            {displayedTestimonials.map((_, i) => (
+
+          {/* Mobile Dots */}
+          <div className="flex md:hidden items-center justify-center gap-1.5 mt-4">
+            {testimonials.map((_, i) => (
               <div
                 key={i}
                 className={cn(
-                  'w-1.5 h-1.5 rounded-full bg-white/20',
-                  i === 0 && 'w-4 bg-gradient-to-r from-red-500 to-orange-400'
+                  'h-1.5 rounded-full transition-all duration-300',
+                  i === mobileActiveIndex 
+                    ? 'w-4 bg-gradient-to-r from-red-500 to-orange-400' 
+                    : 'w-1.5 bg-white/20'
                 )}
               />
             ))}
-            <span className="ml-2 text-[0.6rem] text-white/20 font-medium uppercase tracking-wider">
-              Desliza →
-            </span>
           </div>
         </div>
 

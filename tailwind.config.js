@@ -17,14 +17,19 @@ module.exports = {
         'vm-border': 'rgba(255,255,255,0.07)',
       },
       fontFamily: {
-        display: ['"Barlow Condensed"', 'sans-serif'],
-        body:    ['"Barlow"', 'sans-serif'],
-        mono:    ['"JetBrains Mono"', 'monospace'],
+        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system'],
+        heading: ['Poppins', 'sans-serif'],
+        mono: ['JetBrains Mono', 'monospace'],
       },
       boxShadow: {
         'glow-red':    '0 0 30px rgba(230,57,70,0.4), 0 0 60px rgba(230,57,70,0.15)',
         'glow-red-sm': '0 0 15px rgba(230,57,70,0.3)',
         'glow-orange': '0 0 20px rgba(255,69,0,0.35)',
+        'logo-glow': '0 0 20px rgba(230, 57, 70, 0.3)',
+        'logo-glow-lg': '0 0 30px rgba(230, 57, 70, 0.4)',
+      },
+      backgroundImage: {
+        'logo-gradient': 'radial-gradient(circle, rgba(230,57,70,0.05) 0%, transparent 70%)',
       },
       animation: {
         'pulse-slow':   'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
