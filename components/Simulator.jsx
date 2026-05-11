@@ -263,7 +263,7 @@ export default function Simulator() {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
           <p className="text-xs font-bold text-red-500 uppercase tracking-[0.3em]">Inteligencia mecánica</p>
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-heading font-black tracking-tight text-white">
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-heading font-bold tracking-tight text-white">
             Simulador de{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-orange-400">
               Diagnóstico
@@ -307,7 +307,7 @@ export default function Simulator() {
                 {/* Label */}
                 <div className="flex items-center gap-2 mb-1">
                   <Wrench size={14} className="text-red-400" />
-                  <span className="text-xs font-bold text-white/40 uppercase tracking-widest">Describe tu problema</span>
+                  <span className="text-xs font-bold text-red-400 uppercase tracking-widest">Describe tu problema</span>
                 </div>
 
                 {/* Textarea */}
@@ -365,7 +365,7 @@ export default function Simulator() {
 
                 {/* Vehicle input (optional) */}
                 <div>
-                  <label className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2 block">
+                  <label className="text-xs font-bold text-red-400 uppercase tracking-widest mb-2 block">
                     Tu vehículo (opcional)
                   </label>
                   <input

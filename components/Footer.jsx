@@ -136,8 +136,8 @@ export default function Footer() {
               {/* Título principal — impactante */}
               <motion.h3
                 className={cn(
-                  'text-4xl sm:text-5xl lg:text-6xl xl:text-7xl',
-                  'font-heading font-extrabold tracking-tight leading-[0.95]',
+                  'text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl',
+                  'font-heading font-black tracking-tight leading-[0.95]',
                   'text-white'
                 )}
                 initial={{ opacity: 0, y: 20 }}
@@ -154,7 +154,7 @@ export default function Footer() {
               {/* Subtítulo elegante */}
               <motion.p
                 className={cn(
-                  'max-w-lg text-gray-300 font-sans text-base sm:text-lg leading-relaxed font-light'
+                  'max-w-lg text-gray-400 font-sans text-base sm:text-lg leading-relaxed font-light'
                 )}
                 initial={{ opacity: 0, y: 12 }}
                 animate={ctaInView ? { opacity: 1, y: 0 } : {}}
@@ -177,9 +177,9 @@ export default function Footer() {
                   href="#calendario"
                   className={cn(
                     'group relative inline-flex items-center justify-center gap-3',
-                    'px-10 py-5 rounded-2xl',
+                    'px-8 py-4 rounded-2xl',
                     'bg-gradient-to-r from-red-600 to-red-500',
-                    'text-white font-bold text-sm uppercase tracking-[0.15em]',
+                    'text-white font-heading font-bold text-sm uppercase tracking-wider',
                     'shadow-[0_4px_30px_rgba(220,38,38,0.25)]',
                     'hover:shadow-[0_8px_50px_rgba(220,38,38,0.4)]',
                     'transition-all duration-400 overflow-hidden'
@@ -201,7 +201,7 @@ export default function Footer() {
 
                 {/* Botón ghost — Llamar Ahora */}
                 <motion.a
-                  href={`tel:${businessInfo.phone}`}
+                  href="tel:+59177691413"
                   className={cn(
                     'group inline-flex items-center justify-center gap-3',
                     'px-10 py-5 rounded-2xl',
@@ -264,7 +264,7 @@ export default function Footer() {
               />
               <div className="flex items-center justify-center sm:justify-start gap-3">
                 <div className="leading-none">
-                  <h4 className="text-lg font-heading font-extrabold tracking-tight text-white">
+                  <h4 className="text-xl font-heading font-black tracking-tight text-white">
                     VIORELS MOTORS
                   </h4>
                   <p className="text-[0.55rem] font-bold text-red-500/50 uppercase tracking-[0.25em] mt-0.5">
@@ -306,7 +306,7 @@ export default function Footer() {
 
             {/* ── Col 2: Navegación ── */}
             <div className="space-y-5">
-              <h5 className="text-[0.65rem] font-bold text-white/20 uppercase tracking-[0.25em]">
+              <h5 className="text-xs font-bold text-red-400 uppercase tracking-[0.25em]">
                 Navegación
               </h5>
               <ul className="space-y-3">
@@ -316,7 +316,7 @@ export default function Footer() {
                       href={link.href}
                       className={cn(
                         'group flex items-center gap-2.5',
-                        'text-[0.82rem] text-white/40 hover:text-white/80',
+                        'text-[0.82rem] text-gray-400 hover:text-white',
                         'transition-all duration-200'
                       )}
                     >
@@ -330,7 +330,7 @@ export default function Footer() {
 
             {/* ── Col 3: Servicios ── */}
             <div className="space-y-5">
-              <h5 className="text-[0.65rem] font-bold text-white/20 uppercase tracking-[0.25em]">
+              <h5 className="text-xs font-bold text-red-400 uppercase tracking-[0.25em]">
                 Servicios
               </h5>
               <ul className="space-y-3">
@@ -340,7 +340,7 @@ export default function Footer() {
                       href="#servicios"
                       className={cn(
                         'group flex items-center gap-2.5',
-                        'text-[0.82rem] text-white/40 hover:text-white/80',
+                        'text-[0.82rem] text-gray-400 hover:text-white',
                         'transition-all duration-200'
                       )}
                     >
@@ -444,8 +444,8 @@ export default function Footer() {
               <div className="w-6 h-6 rounded-md bg-gradient-to-br from-red-600/15 to-orange-500/10 border border-red-600/15 flex items-center justify-center flex-shrink-0">
                 <span className="text-[0.5rem] font-black text-red-500/60">V</span>
               </div>
-              <p className="text-[0.7rem] text-white/20 font-medium tracking-wide">
-                <span className="text-white/30 font-semibold">VIORELS MOTORS</span>
+              <p className="text-xs text-gray-600 font-medium tracking-widest">
+                <span className="text-gray-500 font-semibold">VIORELS MOTORS</span>
                 {' '}© 2026. Todos los derechos reservados.
               </p>
             </div>
@@ -462,13 +462,9 @@ export default function Footer() {
               </span>
               <div className="w-px h-3 bg-white/[0.06]" />
               <div className="flex items-center gap-1.5">
-                <motion.div
-                  className="w-1.5 h-1.5 rounded-full bg-green-400/60"
-                  animate={{ opacity: [1, 0.3, 1] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                />
-                <span className="text-[0.55rem] text-white/15 font-medium uppercase tracking-widest">
-                  En operación
+                <span className="h-2 w-2 rounded-full bg-green-500 animate-pulse" />
+                <span className="text-green-400 text-xs tracking-wider">
+                  EN OPERACIÓN
                 </span>
               </div>
             </div>

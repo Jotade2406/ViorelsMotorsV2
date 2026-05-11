@@ -187,7 +187,7 @@ function ServiceCard({ service, onClick }) {
             {service.area && (
               <span className={cn(
                 'inline-block mt-1.5 px-2.5 py-0.5 rounded-full',
-                'text-[0.6rem] font-semibold uppercase tracking-wider',
+                'text-[10px] font-bold uppercase tracking-[0.2em]',
                 'bg-red-600/10 text-red-400/70 border border-red-600/15'
               )}>
                 {service.area}
@@ -212,11 +212,11 @@ function ServiceCard({ service, onClick }) {
             className={cn(
               'w-full flex items-center justify-center gap-2',
               'px-4 py-2.5 rounded-xl',
-              'text-xs font-bold uppercase tracking-wider',
+              'text-sm font-semibold uppercase tracking-wider',
               'transition-all duration-300',
               hovered
                 ? 'bg-gradient-to-r from-red-600 to-orange-500 text-white shadow-[0_0_20px_rgba(230,57,70,0.3)]'
-                : 'bg-white/[0.05] border border-white/10 text-white/50 hover:text-white'
+                : 'bg-white/[0.05] border border-white/10 text-white/50 hover:text-white hover:border-red-500/50'
             )}
           >
             Realizar Cotización

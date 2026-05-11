@@ -34,7 +34,7 @@ export default function Nav() {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: 'easeOut' }}
         className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 md:px-10 transition-all duration-500
-          ${scrolled ? 'h-16 bg-[#080808]/95 backdrop-blur-lg border-b border-white/5' : 'h-20 bg-transparent'}`}
+          ${scrolled ? 'h-16 bg-black/80 backdrop-blur-md border-b border-white/5' : 'h-20 bg-transparent'}`}
       >
         {/* Logo */}
         <button onClick={() => scroll('#hero')} className="flex items-center group">
@@ -49,7 +49,7 @@ export default function Nav() {
         <div className="hidden md:flex items-center gap-8">
           {NAV_LINKS.map(({ href, label }) => (
             <button key={href} onClick={() => scroll(href)}
-              className="text-[13px] tracking-[2px] uppercase text-white/50 hover:text-red-500 transition-colors duration-200 relative group font-medium">
+              className="text-xs tracking-[0.15em] uppercase text-white/50 hover:text-red-500 transition-colors duration-200 relative group font-medium">
               {label}
               <span className="absolute -bottom-1 left-0 right-0 h-px bg-red-500 scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-200" />
             </button>
@@ -59,8 +59,7 @@ export default function Nav() {
         {/* CTA */}
         <div className="hidden md:flex items-center gap-3">
           <button onClick={() => scroll('#calendario')}
-            className="bg-gradient-to-r from-red-600 to-orange-500 text-white font-bold tracking-widest uppercase px-6 py-2.5 text-[13px] hover:shadow-[0_0_15px_rgba(230,57,70,0.5)] transition-all"
-            style={{ clipPath: 'polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%)' }}>
+            className="bg-gradient-to-r from-red-600 to-orange-500 text-white font-heading font-semibold tracking-wider uppercase px-6 py-2.5 text-[13px] rounded-sm hover:shadow-[0_0_15px_rgba(230,57,70,0.5)] transition-all">
             Reservar Cita
           </button>
         </div>

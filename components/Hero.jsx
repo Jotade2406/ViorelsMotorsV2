@@ -125,13 +125,14 @@ export default function Hero() {
           className="mb-8"
         >
           <LogoBrand 
-            imgClassName="h-28 md:h-36 w-auto mx-auto" 
+            imgClassName="h-32 md:h-40 w-auto mx-auto shadow-logo-glow-lg" 
           />
+          <div className="w-16 h-0.5 bg-red-500 mx-auto mt-4 opacity-60" />
         </motion.div>
 
-        <p className="text-red-500 font-mono text-xs tracking-widest uppercase mb-5 text-center w-full mx-auto">Santa Cruz de la Sierra — Bolivia</p>
+        <p className="font-heading tracking-[0.3em] text-sm text-red-400 uppercase text-center w-full mx-auto mb-5 mt-6">Santa Cruz de la Sierra — Bolivia</p>
 
-        <h1 className="font-heading font-black tracking-tight leading-tight uppercase text-[clamp(50px,8vw,110px)] mb-5">
+        <h1 className="font-heading font-black tracking-tight leading-[0.9] uppercase text-[clamp(50px,8vw,110px)] mb-5">
           RENDIMIENTO SIN LÍMITES
         </h1>
 
@@ -139,7 +140,7 @@ export default function Hero() {
           {['Potencia', 'Precisión', 'Confianza'].map((word, i) => (
             <span key={word} className="flex items-center gap-4">
               <span
-                className={`font-light uppercase tracking-[5px] text-[clamp(16px,2vw,26px)]
+                className={`font-light uppercase tracking-[0.4em] text-sm
                   ${i === 1 ? 'text-red-500' : 'text-white/65'}`}
               >
                 {word}

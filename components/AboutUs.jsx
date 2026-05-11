@@ -69,7 +69,7 @@ function StatItem({ stat, index, shouldAnimate }) {
     >
       <div className="flex items-baseline justify-center gap-0.5">
         <span className={cn(
-          'text-3xl sm:text-4xl lg:text-5xl font-black tabular-nums leading-none',
+          'text-3xl sm:text-4xl lg:text-5xl font-heading font-black tabular-nums leading-none',
           'text-transparent bg-clip-text bg-gradient-to-r from-red-400 to-orange-400'
         )}>
           {count.toLocaleString('es-BO')}
@@ -80,7 +80,7 @@ function StatItem({ stat, index, shouldAnimate }) {
           </span>
         )}
       </div>
-      <p className="text-xs sm:text-sm font-semibold text-white/40 mt-2 uppercase tracking-wider">
+      <p className="text-xs font-semibold text-gray-400 mt-2 uppercase tracking-widest">
         {stat.label}
       </p>
     </motion.div>
@@ -137,8 +137,8 @@ function TestimonialCard({ testimonial, index }) {
       className={cn(
         'relative rounded-2xl overflow-hidden p-6 sm:p-7',
         'bg-white/[0.03] backdrop-blur-xl',
-        'border border-white/[0.08]',
-        'hover:border-red-600/25',
+        'border border-white/5',
+        'hover:border-red-500/10',
         'transition-all duration-500 group'
       )}
       initial={{ opacity: 0, y: 40 }}
@@ -217,7 +217,7 @@ function TestimonialCard({ testimonial, index }) {
           </div>
 
           <div className="flex-1 min-w-0">
-            <p className="font-heading tracking-tight font-bold text-white text-sm leading-tight">
+            <p className="font-heading tracking-tight font-semibold text-white text-sm leading-tight">
               {testimonial.name}
             </p>
             <p className="text-gray-400 font-sans text-xs mt-0.5">

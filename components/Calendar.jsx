@@ -65,7 +65,7 @@ Quedo atento/a a su respuesta. ¡Gracias!`;
           <p className="text-xs font-bold text-red-500 uppercase tracking-[0.3em]">
             Reserva tu espacio
           </p>
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight">
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-heading font-bold text-white tracking-tight">
             Agenda tu{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-orange-400">
               Cita
@@ -132,7 +132,7 @@ Quedo atento/a a su respuesta. ¡Gracias!`;
               <h3 className="text-xl sm:text-2xl font-black text-white">
                 ¿Cuándo quieres traer tu vehículo?
               </h3>
-              <div className="text-gray-300 font-sans text-sm mt-2">
+              <div className="text-gray-300 font-mono text-sm mt-2">
                 <p>Lun-Vie: 08:00-12:00 | 14:30-18:30</p>
                 <p>Sábado: 08:30-12:30</p>
                 <p>Domingo: Cerrado</p>
