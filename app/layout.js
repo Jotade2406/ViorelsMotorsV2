@@ -1,4 +1,5 @@
 import './global.css';
+import Script from 'next/script';
 
 export const metadata = {
   metadataBase: new URL('https://viorelsmotors.com.bo'),
@@ -36,7 +37,7 @@ export const metadata = {
   openGraph: {
     title: 'VIORELS MOTORS — Taller Automotriz de Confianza',
     description:
-      'Taller automotriz profesional en Santa Cruz de la Sierra. Diagnóstico computarizado, mecánica de precisión y servicio premium. Más de 9 años de experiencia.',
+      'Taller automotriz profesional en Santa Cruz de la Sierra. Diagnóstico computarizado, mecánica de precisión y servicio premium. Más de 20 años de experiencia.',
     type: 'website',
     locale: 'es_BO',
     siteName: 'Viorels Motors',
@@ -108,15 +109,7 @@ export default function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-1479692290"></script>
-        <script>
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-1479692290');
-          `}
-        </script>
+
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -124,6 +117,18 @@ export default function RootLayout({ children }) {
       </head>
       <body className="bg-vm-deep text-white font-sans antialiased">
         {children}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-1479692290"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-1479692290');
+          `}
+        </Script>
       </body>
     </html>
   );

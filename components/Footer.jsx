@@ -274,7 +274,7 @@ export default function Footer() {
               </div>
 
               <p className="text-gray-300 font-sans text-sm leading-relaxed font-light">
-                {businessInfo.slogan} Taller automotriz de confianza en Santa Cruz de la Sierra con más de 9 años de experiencia y tecnología de punta.
+                {businessInfo.slogan} Taller automotriz de confianza en Santa Cruz de la Sierra con más de 20 años de experiencia y tecnología de punta. 5 años como Viorels Motors.
               </p>
 
               {/* Redes sociales */}

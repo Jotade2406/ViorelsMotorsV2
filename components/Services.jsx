@@ -11,8 +11,9 @@
 // ============================================================================
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Clock, Shield, Wrench } from 'lucide-react';
+import { ArrowRight, Wrench } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { services } from '@/data/data';
 import ServiceModal from '@/components/ServiceModal';
@@ -138,28 +139,21 @@ function ServiceCard({ service, onClick }) {
 
       {/* Imagen con overlay */}
       <div className="relative h-44 overflow-hidden">
-        <img
+        <Image
           src={service.image}
           alt={service.title}
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          quality={85}
+          loading="lazy"
           className={cn(
-            'w-full h-full object-cover object-center',
+            'object-cover object-center',
             'transition-transform duration-700',
             hovered ? 'scale-110' : 'scale-100'
           )}
-          loading="lazy"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d0d] via-[#0d0d0d]/30 to-transparent" />
 
-        {/* Badge de duración sobre imagen */}
-        <div className={cn(
-          'absolute top-3 right-3',
-          'flex items-center gap-1.5 px-2.5 py-1 rounded-full',
-          'bg-black/70 backdrop-blur-sm border border-white/10',
-          'text-[0.65rem] font-semibold text-white/70 uppercase tracking-wider'
-        )}>
-          <Clock size={10} className="text-orange-400" />
-          {service.duration}
-        </div>
       </div>
 
       {/* Body de la tarjeta */}
@@ -207,15 +201,8 @@ function ServiceCard({ service, onClick }) {
           {service.shortDesc}
         </p>
 
-        {/* Footer de tarjeta: garantía + cotización */}
+        {/* Footer de tarjeta: cotización */}
         <div className="space-y-3 pt-1">
-          <div className="flex items-center gap-3 text-white/30">
-            <div className="flex items-center gap-1">
-              <Shield size={11} />
-              <span className="text-[0.6rem] font-medium">{service.warranty}</span>
-            </div>
-          </div>
-
           {/* Botón Realizar Cotización */}
           <button
             onClick={(e) => {

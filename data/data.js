@@ -60,21 +60,13 @@ export const hudStats = [
   {
     id: "years",
     label: "Años de Experiencia",
-    value: 9,
-    suffix: "",
+    value: 20,
+    suffix: "+",
     icon: "award",
     ringColor: "#e53e3e",
-    description: "Taller fundado en 2015",
+    description: "Más de 20 años de experiencia, 5+ como Viorels Motors",
   },
-  {
-    id: "warranty",
-    label: "Garantía en Trabajos",
-    value: 12,
-    suffix: " meses",
-    icon: "clock",
-    ringColor: "#FF6B00",
-    description: "En mano de obra y repuestos",
-  },
+
 ];
 
 // ─── SERVICIOS PRINCIPALES ───────────────────────────────────────────────────
@@ -88,18 +80,9 @@ export const services = [
       "Nuestro equipo de técnicos certificados realiza diagnósticos computarizados de última generación para identificar fallas en tu motor. Desde ajuste de válvulas y cambio de juntas hasta reconstrucción total del bloque motor, trabajamos con repuestos OEM para garantizar el máximo rendimiento y durabilidad de tu vehículo. Utilizamos equipos de escáner automotriz de 5ª generación.",
     icon: "engine",
     area: "Mecánica General",
-    image:
-      "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=800&q=80",
-    duration: "1–5 días",
-    warranty: "12 meses",
+    image: "/images/services/repmotor.jpg",
     keywords: ["motor", "taquea", "golpetea", "no arranca", "pierde fuerza", "humo negro", "humo blanco", "humo azul"],
     tags: ["motor", "reparación", "reconstrucción", "bloque", "válvulas", "juntas"],
-    highlights: [
-      "Escáner computarizado incluido",
-      "Repuestos OEM garantizados",
-      "Prueba de ruta post-reparación",
-      "Garantía 12 meses en mano de obra",
-    ],
   },
   {
     id: "frenos",
@@ -110,18 +93,9 @@ export const services = [
       "La seguridad es nuestra prioridad número uno. Revisamos y serviciamos todo el sistema de frenado: pastillas de freno de alta fricción, discos perforados o sólidos, cilindros de rueda, líquido de frenos y el sistema ABS. Realizamos prueba de frenada en dinamómetro para verificar el equilibrio entre ejes.",
     icon: "brake",
     area: "Frenos y Seguridad",
-    image:
-      "https://images.unsplash.com/photo-1600712242805-5f78671b24da?w=800&q=80",
-    duration: "2–8 horas",
-    warranty: "6 meses",
+    image: "/images/services/sisdefrenos.jpg",
     keywords: ["pastillas", "discos", "chirría", "rechinamiento", "trompa", "frena mal", "pedal largo", "ABS"],
     tags: ["frenos", "pastillas", "discos", "ABS", "frena", "chirría", "frenado"],
-    highlights: [
-      "Diagnóstico de desgaste digitalizado",
-      "Pastillas de alto rendimiento",
-      "Calibración ABS incluida",
-      "Test de frenada en dinamómetro",
-    ],
   },
   {
     id: "suspension",
@@ -132,10 +106,7 @@ export const services = [
       "Una suspensión en mal estado arruina la comodidad y pone en riesgo la seguridad. Revisamos amortiguadores, resortes, rótulas, bujes, brazos de control y cremallera de dirección. Contamos con banco de alineación 3D y balanceo dinámico para asegurar que tu vehículo ruede recto y suave.",
     icon: "suspension",
     area: "Suspensión y Dirección",
-    image:
-      "https://images.unsplash.com/photo-1580274455191-1c62238fa333?w=800&q=80",
-    duration: "4–12 horas",
-    warranty: "6 meses",
+    image: "/images/services/suspydir.jpg",
     keywords: ["bota", "rebota", "ruido en baches", "vibra", "tambalea", "amortiguadores", "alineación", "rótulas"],
     tags: [
       "suspensión",
@@ -147,12 +118,6 @@ export const services = [
       "oscila",
       "deriva",
     ],
-    highlights: [
-      "Alineación 3D computarizada",
-      "Balanceo dinámico de ruedas",
-      "Inspección completa de tren delantero",
-      "Reporte técnico digital",
-    ],
   },
   {
     id: "transmision",
@@ -163,10 +128,7 @@ export const services = [
       "La transmisión es el corazón mecánico de tu vehículo. Serviciamos y reparamos cajas de cambios manuales y automáticas, diferencial, embrague (clutch) y convertidor de par. Realizamos análisis de aceite de transmisión y cambios con fluido ATF original especificado por el fabricante.",
     icon: "gearbox",
     area: "Transmisión",
-    image:
-      "https://images.unsplash.com/photo-1542362567-b07e54358753?w=800&q=80",
-    duration: "1–4 días",
-    warranty: "12 meses",
+    image: "/images/services/transycaja.jpg",
     keywords: ["no mete cambios", "patina", "traquea", "patinaje", "caja", "clutch", "embrague", "golpea al cambiar"],
     tags: [
       "transmisión",
@@ -180,12 +142,6 @@ export const services = [
       "no cambia",
       "traquea",
     ],
-    highlights: [
-      "Cambio de fluido ATF original",
-      "Reconstrucción de caja automática",
-      "Ajuste de embrague certificado",
-      "Diagnóstico de convertidor de par",
-    ],
   },
   {
     id: "preventivo",
@@ -196,10 +152,7 @@ export const services = [
       "Prevenir es más económico que reparar. Nuestro servicio de mantenimiento preventivo incluye cambio de aceite de motor (sintético, semisintético o mineral), filtros de aire, combustible y aceite, bujías, revisión de cintas y mangueras, fluidos y una inspección visual de 50 puntos. Informe completo en PDF al finalizar.",
     icon: "maintenance",
     area: "Mantenimiento",
-    image:
-      "https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?w=800&q=80",
-    duration: "2–4 horas",
-    warranty: "3 meses",
+    image: "/images/services/mantprev.jpg",
     keywords: ["mantenimiento", "filtro", "revisión", "50 puntos", "service", "aceite", "cambio de aceite", "chequeo"],
     tags: [
       "mantenimiento",
@@ -212,12 +165,6 @@ export const services = [
       "service",
       "chequeo",
     ],
-    highlights: [
-      "Aceite sintético Mobil 1 / Castrol",
-      "Inspección de 50 puntos incluida",
-      "Reporte digital en PDF",
-      "Recordatorio de próximo service",
-    ],
   },
   {
     id: "inyeccion",
@@ -228,10 +175,7 @@ export const services = [
       "Cuando la mezcla aire-combustible falla, el motor pierde fuerza, gasta más y puede detonarse. En Viorels Motors realizamos limpieza ultrasónica y calibración de inyectores, pruebas de bomba de combustible, presión de riel, reguladores, sensores MAF/MAP y cuerpo de aceleración. Entregamos reporte técnico con valores de inyección antes y después del servicio.",
     icon: "electric",
     area: "Inyección y Combustible",
-    image:
-      "https://images.unsplash.com/photo-1493238792000-8113da705763?w=800&q=80",
-    duration: "3–8 horas",
-    warranty: "6 meses",
+    image: "/images/services/sisinycomb.jpg",
     keywords: ["jalones", "falla", "no acelera bien", "consume mucho", "chispa", "inyectores", "bomba de combustible", "ralentí"],
     tags: [
       "inyección",
@@ -242,12 +186,6 @@ export const services = [
       "pérdida de potencia",
       "humo negro",
       "ralentí inestable",
-    ],
-    highlights: [
-      "Limpieza y calibración de inyectores por ultrasonido",
-      "Prueba de presión de bomba y riel de combustible",
-      "Diagnóstico de sensores de mezcla",
-      "Ajuste de ralentí y respuesta de aceleración",
     ],
   },
 ];
@@ -686,33 +624,7 @@ export const testimonials = [
   }
 ];
 
-// ─── GALERÍA ANTES Y DESPUÉS ─────────────────────────────────────────────────
-export const galleryItems = [
-  {
-    id: 1,
-    title: "Overhaul de Motor Turbo",
-    before: "/images/vw-antes.jpg",
-    after: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&q=80",
-    service: "Overhaul de Motor",
-    description: "Motor desarmado por baja compresión y consumo de aceite. Reconstrucción completa con tolerancias OEM.",
-  },
-  {
-    id: 2,
-    title: "Reparación de Transmisión Automática",
-    before: "https://images.unsplash.com/photo-1625047509168-a7026f36de04?w=800&q=80",
-    after: "https://images.unsplash.com/photo-1609521263047-f8f205293f24?w=800&q=80",
-    service: "Transmisión y Caja",
-    description: "Caja automática con patinamiento y golpes entre marchas. Reacondicionamiento integral y calibración.",
-  },
-  {
-    id: 3,
-    title: "Frenos y Suspensión de Alto Desempeño",
-    before: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80",
-    after: "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=800&q=80",
-    service: "Frenos y Suspensión",
-    description: "Amortiguador roto, discos fatigados y vibración frontal. Sustitución completa y puesta a punto dinámica.",
-  },
-];
+
 
 // ─── HORARIOS DISPONIBLES PARA CALENDARIO ───────────────────────────────────
 export const availableTimeSlots = [
@@ -738,7 +650,7 @@ export const availableTimeSlots = [
 export const navLinks = [
   { label: "Servicios", href: "#servicios" },
   { label: "Nosotros", href: "#nosotros" },
-  { label: "Galería", href: "#galeria" },
+
   { label: "Simulador", href: "#simulador" },
   { label: "Citas", href: "#calendario" },
 ];
@@ -769,7 +681,7 @@ export const aboutUs = {
   stats: [
     { value: 4800, suffix: "+", label: "Vehículos Atendidos" },
     { value: 98, suffix: "%", label: "Clientes Satisfechos" },
-    { value: 9, suffix: "", label: "Años de Experiencia" },
+    { value: 20, suffix: "+", label: "Años de Experiencia" },
     { value: 30, suffix: "+", label: "Marcas Especializadas" },
   ],
 };

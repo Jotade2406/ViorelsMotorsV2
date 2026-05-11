@@ -9,6 +9,7 @@
 // ============================================================================
 
 import { useState, useRef, useCallback, useEffect } from 'react';
+import Image from 'next/image';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -97,11 +98,14 @@ function BeforeAfterSlider({ item }) {
         }}
       >
         {/* Imagen DESPUÉS (capa base, visible completa) */}
-        <img
+        <Image
           src={item.after}
           alt={`${item.title} - Después`}
-          className="absolute inset-0 w-full h-full object-cover"
-          loading="lazy"
+          fill
+          sizes="(max-width: 1200px) 100vw, 1200px"
+          quality={85}
+          priority={true}
+          className="object-cover"
           onLoad={() => setImagesLoaded((s) => ({ ...s, after: true }))}
         />
 
@@ -110,11 +114,14 @@ function BeforeAfterSlider({ item }) {
           className="absolute inset-0 overflow-hidden"
           style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
         >
-          <img
+          <Image
             src={item.before}
             alt={`${item.title} - Antes`}
-            className="absolute inset-0 w-full h-full object-cover"
-            loading="lazy"
+            fill
+            sizes="(max-width: 1200px) 100vw, 1200px"
+            quality={85}
+            priority={true}
+            className="object-cover"
             onLoad={() => setImagesLoaded((s) => ({ ...s, before: true }))}
           />
         </div>

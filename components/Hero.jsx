@@ -125,11 +125,11 @@ export default function Hero() {
           className="mb-8"
         >
           <LogoBrand 
-            imgClassName="h-16 md:h-24 w-auto mx-auto" 
+            imgClassName="h-28 md:h-36 w-auto mx-auto" 
           />
         </motion.div>
 
-        <p className="text-red-500 font-mono text-xs tracking-widest uppercase mb-5">Santa Cruz de la Sierra · Est. 2018</p>
+        <p className="text-red-500 font-mono text-xs tracking-widest uppercase mb-5 text-center w-full mx-auto">Santa Cruz de la Sierra — Bolivia</p>
 
         <h1 className="font-heading font-black tracking-tight leading-tight uppercase text-[clamp(50px,8vw,110px)] mb-5">
           RENDIMIENTO SIN LÍMITES
@@ -150,7 +150,7 @@ export default function Hero() {
         </div>
 
         <p className="text-gray-300 font-sans text-base max-w-[520px] leading-relaxed mb-12 mx-auto">
-          Taller automotriz de confianza con más de 9 años de experiencia.
+          Taller automotriz de confianza con más de 20 años de experiencia.
           Diagnóstico computarizado, mecánica profesional y atención personalizada
           para todas las marcas.
         </p>

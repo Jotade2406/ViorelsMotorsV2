@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { X, Clock, Shield, CheckCircle } from 'lucide-react';
+import { X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { businessInfo } from '@/data/data';
 
@@ -67,16 +67,8 @@ export default function ServiceModal({ service, onClose }) {
         <div className="p-6 sm:p-8 space-y-6">
           <div>
             <h3 className="text-2xl sm:text-3xl font-heading tracking-tight font-black text-white">{service.title}</h3>
-            <div className="flex items-center gap-4 mt-3 flex-wrap">
-              <div className="flex items-center gap-1.5 text-white/40 text-xs">
-                <Clock size={12} className="text-orange-400" />
-                {service.duration}
-              </div>
-              <div className="flex items-center gap-1.5 text-white/40 text-xs">
-                <Shield size={12} className="text-red-400" />
-                Garantía {service.warranty}
-              </div>
-              {service.area && (
+            {service.area && (
+              <div className="flex items-center gap-4 mt-3">
                 <span className={cn(
                   'inline-flex items-center px-2.5 py-0.5 rounded-full',
                   'text-[0.65rem] font-semibold uppercase tracking-wider',
@@ -84,26 +76,11 @@ export default function ServiceModal({ service, onClose }) {
                 )}>
                   {service.area}
                 </span>
-              )}
-            </div>
+              </div>
+            )}
           </div>
 
           <p className="text-base font-sans text-gray-300 leading-relaxed">{service.fullDesc}</p>
-
-          {/* Highlights */}
-          {service.highlights && service.highlights.length > 0 && (
-            <div className="space-y-2.5">
-              <p className="text-xs font-bold text-gray-400 uppercase tracking-widest">Incluye</p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {service.highlights.map((h, i) => (
-                  <div key={i} className="flex items-center gap-2 text-gray-300 font-sans text-sm">
-                    <CheckCircle size={14} className="text-green-400/70 flex-shrink-0" />
-                    {h}
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
 
           {/* CTA */}
           <div className="flex flex-col sm:flex-row gap-3 pt-2">
