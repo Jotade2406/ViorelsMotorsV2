@@ -1,15 +1,5 @@
 'use client';
 
-// ============================================================================
-//  VIORELS MOTORS V2 — components/Services.jsx
-//
-//  Grid de tarjetas de servicio con:
-//    · Animación de entrada escalonada (whileInView + stagger)
-//    · Hover: elevación + borde rojo + glow rojo
-//    · Clic: abre ServiceModal con datos del servicio
-//    · Estado seleccionado con ring rojo
-// ============================================================================
-
 import { useState } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -18,7 +8,7 @@ import { cn } from '@/lib/utils';
 import { services } from '@/data/data';
 import ServiceModal from '@/components/ServiceModal';
 
-// ─── ICON MAP inline (SVG paths) ────────────────────────────────────────────
+// ─── ICON MAP ────────────────────────────────────────────────────────────────
 function ServiceIcon({ name, className }) {
   const map = {
     engine: (
@@ -70,38 +60,24 @@ function ServiceIcon({ name, className }) {
   return map[name] || <Wrench className={className} />;
 }
 
-// ─── VARIANTES DE ANIMACIÓN ──────────────────────────────────────────────────
+// ─── ANIMATION VARIANTS ──────────────────────────────────────────────────────
 const containerVariants = {
   hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.09,
-      delayChildren: 0.1,
-    },
-  },
+  visible: { transition: { staggerChildren: 0.07, delayChildren: 0.05 } },
 };
 
 const cardVariants = {
-  hidden:  { opacity: 0, y: 36 },
+  hidden:  { opacity: 0, y: 40 },
   visible: {
-    opacity: 1,
-    y: 0,
-    transition: { type: 'spring', stiffness: 280, damping: 24 },
+    opacity: 1, y: 0,
+    transition: { type: 'spring', stiffness: 260, damping: 22 },
   },
 };
 
-const titleVariants = {
-  hidden:  { opacity: 0, y: -18 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
-  },
-};
-
-// ─── COMPONENTE CARD ─────────────────────────────────────────────────────────
-function ServiceCard({ service, onClick }) {
+// ─── SERVICE CARD ─────────────────────────────────────────────────────────────
+function ServiceCard({ service, index, onClick }) {
   const [hovered, setHovered] = useState(false);
+  const num = String(index + 1).padStart(2, '0');
 
   return (
     <motion.article
@@ -110,34 +86,45 @@ function ServiceCard({ service, onClick }) {
       onHoverEnd={() => setHovered(false)}
       onClick={() => onClick(service)}
       className={cn(
-        'relative group cursor-pointer rounded-2xl overflow-hidden',
-        'bg-[#0d0d0d] border',
-        'transition-all duration-400',
+        'relative group cursor-pointer overflow-hidden',
+        'bg-[#0c0c0c] border transition-all duration-400',
         hovered
-          ? 'border-red-600/50 shadow-[0_0_40px_rgba(220,38,38,0.22),0_20px_40px_rgba(0,0,0,0.6)]'
-          : 'border-white/[0.07] shadow-[0_4px_24px_rgba(0,0,0,0.4)]'
+          ? 'border-red-600/40 shadow-[0_0_60px_rgba(220,38,38,0.15),0_28px_56px_rgba(0,0,0,0.7)]'
+          : 'border-[#EDE8E1]/[0.05] shadow-[0_4px_24px_rgba(0,0,0,0.35)]'
       )}
       style={{
-        transform: hovered ? 'translateY(-6px) scale(1.015)' : 'translateY(0) scale(1)',
-        transition: 'transform 350ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 350ms ease, border-color 350ms ease',
+        clipPath: 'polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px))',
+        transform: hovered ? 'translateY(-8px) scale(1.01)' : 'translateY(0) scale(1)',
+        transition: 'transform 380ms cubic-bezier(0.16,1,0.3,1), box-shadow 380ms ease, border-color 380ms ease',
       }}
       role="button"
       tabIndex={0}
       onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') onClick(service); }}
       aria-label={`Ver detalles: ${service.title}`}
     >
-      {/* Glow top edge al hacer hover */}
-      <div
-        className={cn(
-          'absolute top-0 left-0 right-0 h-[1px]',
-          'bg-gradient-to-r from-transparent via-red-500 to-transparent',
-          'transition-opacity duration-300',
-          hovered ? 'opacity-100' : 'opacity-0'
-        )}
-        aria-hidden="true"
-      />
+      {/* Top glow edge */}
+      <div className={cn(
+        'absolute top-0 left-0 right-0 h-[1px] transition-opacity duration-350 z-10',
+        'bg-gradient-to-r from-transparent via-red-500/60 to-transparent',
+        hovered ? 'opacity-100' : 'opacity-0'
+      )} />
 
-      {/* Imagen con overlay */}
+      {/* Ghost index number */}
+      <div
+        className="absolute top-8 right-4 leading-none pointer-events-none user-select-none transition-all duration-350 z-0"
+        style={{
+          fontFamily: 'Rajdhani, sans-serif',
+          fontWeight: 700,
+          fontSize: '6rem',
+          color: 'transparent',
+          WebkitTextStroke: hovered ? '1px rgba(230,57,70,0.1)' : '1px rgba(237,232,225,0.035)',
+          lineHeight: 1,
+        }}
+      >
+        {num}
+      </div>
+
+      {/* Image */}
       <div className="relative h-44 overflow-hidden">
         <Image
           src={service.image}
@@ -147,166 +134,186 @@ function ServiceCard({ service, onClick }) {
           quality={85}
           loading="lazy"
           className={cn(
-            'object-cover object-center',
-            'transition-transform duration-700',
-            hovered ? 'scale-110' : 'scale-100'
+            'object-cover object-center transition-transform duration-700',
+            hovered ? 'scale-[1.07]' : 'scale-100'
           )}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d0d] via-[#0d0d0d]/30 to-transparent" />
+        <div className="img-overlay" />
+        <div className={cn(
+          'absolute inset-0 bg-red-600/[0.05] transition-opacity duration-350',
+          hovered ? 'opacity-100' : 'opacity-0'
+        )} />
 
+        {/* Number badge */}
+        <div className={cn(
+          'absolute top-3 left-3 px-2 py-1 flex items-center gap-1.5',
+          'bg-black/60 backdrop-blur-sm border border-[#EDE8E1]/[0.07]',
+          'transition-all duration-300',
+          hovered ? 'border-red-500/25' : ''
+        )}
+          style={{ clipPath: 'polygon(4px 0%, 100% 0%, calc(100% - 4px) 100%, 0% 100%)' }}
+        >
+          <span
+            className={cn('text-[10px] font-bold transition-colors duration-300', hovered ? 'text-red-400' : 'text-[#EDE8E1]/25')}
+            style={{ fontFamily: 'Space Mono, monospace' }}
+          >
+            {num}
+          </span>
+        </div>
       </div>
 
-      {/* Body de la tarjeta */}
-      <div className="p-5 space-y-4">
-        {/* Icono + título + area badge */}
+      {/* Card body */}
+      <div className="p-5 space-y-4 relative z-10">
+        {/* Icon + title + area */}
         <div className="flex items-start gap-3">
           <div className={cn(
-            'flex-shrink-0 w-11 h-11 rounded-xl',
-            'bg-gradient-to-br from-red-600/20 to-orange-500/10',
-            'border border-red-600/20',
+            'flex-shrink-0 w-10 h-10',
+            'bg-gradient-to-br from-red-600/14 to-orange-500/8',
+            'border border-red-600/16',
             'flex items-center justify-center',
-            'group-hover:from-red-600/30 group-hover:to-orange-500/20',
-            'group-hover:border-red-500/40',
+            'group-hover:from-red-600/24 group-hover:border-red-500/30',
             'transition-all duration-300'
-          )}>
+          )}
+            style={{ clipPath: 'polygon(4px 0%, 100% 0%, calc(100% - 4px) 100%, 0% 100%)' }}
+          >
             <ServiceIcon
               name={service.icon}
               className={cn(
                 'w-5 h-5 transition-colors duration-300',
-                hovered ? 'text-red-400' : 'text-white/60'
+                hovered ? 'text-red-400' : 'text-[#EDE8E1]/45'
               )}
             />
           </div>
           <div className="flex-1 min-w-0">
             <h3 className={cn(
-              'font-heading tracking-tight font-bold text-lg leading-tight transition-colors duration-300',
-              hovered ? 'text-white' : 'text-white/90'
+              'font-heading tracking-tight font-bold text-[1.05rem] leading-tight transition-colors duration-300',
+              hovered ? 'text-[#EDE8E1]' : 'text-[#EDE8E1]/82'
             )}>
               {service.title}
             </h3>
             {service.area && (
-              <span className={cn(
-                'inline-block mt-1.5 px-2.5 py-0.5 rounded-full',
-                'text-[10px] font-bold uppercase tracking-[0.2em]',
-                'bg-red-600/10 text-red-400/70 border border-red-600/15'
-              )}>
+              <span
+                className="inline-block mt-1.5 px-2.5 py-0.5 text-[9px] font-bold uppercase text-red-400/60 border border-red-600/10 bg-red-600/[0.06]"
+                style={{
+                  fontFamily: 'Space Mono, monospace',
+                  letterSpacing: '0.18em',
+                  clipPath: 'polygon(3px 0%, 100% 0%, calc(100% - 3px) 100%, 0% 100%)',
+                }}
+              >
                 {service.area}
               </span>
             )}
           </div>
         </div>
 
-        {/* Descripción corta */}
-        <p className="text-gray-300 font-sans text-sm leading-relaxed line-clamp-2">
+        {/* Description */}
+        <p className="text-[#EDE8E1]/40 font-sans text-sm leading-relaxed line-clamp-2">
           {service.shortDesc}
         </p>
 
-        {/* Footer de tarjeta: cotización */}
-        <div className="space-y-3 pt-1">
-          {/* Botón Realizar Cotización */}
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              document.getElementById('calendario')?.scrollIntoView({ behavior: 'smooth' });
-            }}
-            className={cn(
-              'w-full flex items-center justify-center gap-2',
-              'px-4 py-2.5 rounded-xl',
-              'text-sm font-semibold uppercase tracking-wider',
-              'transition-all duration-300',
-              hovered
-                ? 'bg-gradient-to-r from-red-600 to-orange-500 text-white shadow-[0_0_20px_rgba(230,57,70,0.3)]'
-                : 'bg-white/[0.05] border border-white/10 text-white/50 hover:text-white hover:border-red-500/50'
-            )}
-          >
-            Realizar Cotización
-            <ArrowRight size={12} />
-          </button>
-        </div>
+        {/* CTA */}
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            document.getElementById('calendario')?.scrollIntoView({ behavior: 'smooth' });
+          }}
+          className={cn(
+            'w-full flex items-center justify-center gap-2',
+            'px-4 py-2.5 text-sm font-semibold uppercase tracking-wider',
+            'transition-all duration-300',
+            hovered
+              ? 'bg-gradient-to-r from-red-600 to-orange-500 text-white shadow-[0_0_22px_rgba(230,57,70,0.28)]'
+              : 'bg-[#EDE8E1]/[0.03] border border-[#EDE8E1]/[0.07] text-[#EDE8E1]/38 hover:text-[#EDE8E1] hover:border-red-500/35'
+          )}
+          style={{
+            fontFamily: 'Rajdhani, sans-serif',
+            clipPath: 'polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%)',
+          }}
+        >
+          Realizar Cotización
+          <ArrowRight size={12} />
+        </button>
       </div>
 
-      {/* Fondo de glow rojo en la base de la tarjeta al hover */}
-      <div
-        className={cn(
-          'absolute bottom-0 left-1/4 right-1/4 h-px',
-          'bg-gradient-to-r from-transparent via-red-600/60 to-transparent',
-          'transition-opacity duration-300',
-          hovered ? 'opacity-100' : 'opacity-0'
-        )}
-        aria-hidden="true"
-      />
+      {/* Bottom glow line */}
+      <div className={cn(
+        'absolute bottom-0 left-1/4 right-1/4 h-px',
+        'bg-gradient-to-r from-transparent via-red-600/45 to-transparent',
+        'transition-opacity duration-350',
+        hovered ? 'opacity-100' : 'opacity-0'
+      )} />
     </motion.article>
   );
 }
 
-// ─── COMPONENTE PRINCIPAL ─────────────────────────────────────────────────────
+// ─── MAIN COMPONENT ───────────────────────────────────────────────────────────
 export default function Services() {
   const [selectedService, setSelectedService] = useState(null);
 
-  const handleOpenModal  = (service) => setSelectedService(service);
-  const handleCloseModal = ()         => setSelectedService(null);
-
   return (
-    <section
-      id="servicios"
-      className="relative py-24 sm:py-32 bg-[#050505] overflow-hidden"
-    >
-      {/* Glow de fondo decorativo */}
+    <section id="servicios" className="relative py-24 sm:py-32 bg-[#040404] overflow-hidden">
+
+      {/* Background decoration */}
       <div
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[300px] opacity-20 pointer-events-none"
+        className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[350px] opacity-[0.14] pointer-events-none"
         style={{
-          background: 'radial-gradient(ellipse at center, rgba(220,38,38,0.35) 0%, transparent 70%)',
-          filter: 'blur(40px)',
+          background: 'radial-gradient(ellipse at center, rgba(220,38,38,0.35) 0%, transparent 65%)',
+          filter: 'blur(60px)',
         }}
-        aria-hidden="true"
       />
+
+      {/* Ghost section number */}
+      <div
+        className="absolute -top-4 left-4 md:left-8 opacity-100 pointer-events-none select-none"
+        style={{
+          fontFamily: 'Rajdhani, sans-serif',
+          fontWeight: 700,
+          fontSize: 'clamp(120px, 18vw, 220px)',
+          lineHeight: 0.85,
+          color: 'transparent',
+          WebkitTextStroke: '1px rgba(237,232,225,0.03)',
+          letterSpacing: '-0.04em',
+        }}
+      >
+        02
+      </div>
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* ── Header de sección ── */}
+        {/* Section header */}
         <motion.div
-          className="text-center mb-16 space-y-4"
-          variants={titleVariants}
-          initial="hidden"
-          whileInView="visible"
+          className="mb-16"
+          initial={{ opacity: 0, y: -16 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
         >
-          <motion.p
-            className="text-xs font-bold text-red-500 uppercase tracking-[0.3em]"
-            initial={{ opacity: 0, y: -10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
-            ¿Qué hacemos?
-          </motion.p>
+          {/* Eyebrow */}
+          <div className="flex items-center gap-3 mb-5">
+            <div className="w-8 h-px bg-gradient-to-r from-red-600 to-orange-500" />
+            <span className="section-number">¿Qué hacemos?</span>
+          </div>
 
-          <motion.h2
-            className="text-4xl sm:text-5xl lg:text-6xl font-heading font-black tracking-tight text-white"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.08 }}
-          >
-            Nuestros{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-orange-400">
-              Servicios
-            </span>
-          </motion.h2>
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
+            <h2
+              className="text-4xl sm:text-5xl lg:text-6xl font-heading font-bold tracking-tight leading-[0.9]"
+              style={{ fontFamily: 'Rajdhani, sans-serif' }}
+            >
+              Nuestros{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-orange-400">
+                Servicios
+              </span>
+            </h2>
+            <p className="max-w-xs text-[#EDE8E1]/38 font-sans text-sm leading-relaxed sm:text-right">
+              Diagnóstico computarizado, repuestos OEM y técnicos certificados para todas las marcas.
+            </p>
+          </div>
 
-          <motion.p
-            className="max-w-xl mx-auto text-gray-300 font-sans text-base sm:text-lg leading-relaxed"
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.18 }}
-          >
-            Diagnóstico computarizado, repuestos OEM y técnicos certificados para
-            todas las marcas en Santa Cruz de la Sierra.
-          </motion.p>
+          {/* Divider */}
+          <div className="mt-8 h-px bg-gradient-to-r from-red-600/20 via-red-600/10 to-transparent" />
         </motion.div>
 
-        {/* ── Grid de tarjetas ── */}
+        {/* Service cards grid */}
         <motion.div
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
           variants={containerVariants}
@@ -314,26 +321,27 @@ export default function Services() {
           whileInView="visible"
           viewport={{ once: true, margin: '-60px' }}
         >
-          {services.map((service) => (
+          {services.map((service, i) => (
             <ServiceCard
               key={service.id}
               service={service}
-              onClick={handleOpenModal}
+              index={i}
+              onClick={setSelectedService}
             />
           ))}
         </motion.div>
 
-        {/* ── CTA inferior ── */}
+        {/* Bottom CTA */}
         <motion.div
-          className="mt-14 text-center"
+          className="mt-14 flex flex-col sm:flex-row items-center justify-between gap-6 pt-10 border-t border-[#EDE8E1]/[0.04]"
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.2 }}
         >
-          <p className="text-white/40 text-sm mb-4">
-            ¿No encuentras tu problema?{' '}
-            <span className="text-white/60">Usa nuestro</span>
+          <p className="text-[#EDE8E1]/28 text-sm font-sans">
+            ¿No encuentras tu problema específico?{' '}
+            <span className="text-[#EDE8E1]/45">Usa nuestro simulador inteligente.</span>
           </p>
           <a
             href="#simulador"
@@ -342,27 +350,30 @@ export default function Services() {
               document.getElementById('simulador')?.scrollIntoView({ behavior: 'smooth' });
             }}
             className={cn(
-              'inline-flex items-center gap-2',
-              'px-6 py-3 rounded-xl',
-              'bg-white/[0.05] border border-white/10',
-              'hover:bg-white/[0.09] hover:border-white/20',
-              'text-white/70 hover:text-white font-medium text-sm',
-              'transition-all duration-200'
+              'flex-shrink-0 inline-flex items-center gap-2 px-5 py-2.5',
+              'bg-[#EDE8E1]/[0.03] border border-[#EDE8E1]/[0.07]',
+              'hover:bg-[#EDE8E1]/[0.06] hover:border-red-500/25',
+              'text-[#EDE8E1]/45 hover:text-[#EDE8E1] text-sm font-semibold uppercase tracking-wider',
+              'transition-all duration-250'
             )}
+            style={{
+              fontFamily: 'Rajdhani, sans-serif',
+              clipPath: 'polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%)',
+            }}
           >
-            Simulador de Presupuesto
+            Simulador de Diagnóstico
             <ArrowRight size={14} />
           </a>
         </motion.div>
       </div>
 
-      {/* ── Modal ── */}
+      {/* Modal */}
       <AnimatePresence>
         {selectedService && (
           <ServiceModal
             key="service-modal"
             service={selectedService}
-            onClose={handleCloseModal}
+            onClose={() => setSelectedService(null)}
           />
         )}
       </AnimatePresence>
